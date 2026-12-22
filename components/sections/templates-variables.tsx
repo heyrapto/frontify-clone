@@ -1,0 +1,369 @@
+"use client";
+
+import React, { useState } from "react";
+import { HiArrowRight } from "react-icons/hi2";
+import { LuLink2, LuTrash2 } from "react-icons/lu";
+
+function TemplateMediaLayers({
+  alt,
+  swapped,
+}: {
+  alt: string;
+  swapped: boolean;
+}) {
+  return (
+    <div className="relative h-full w-full overflow-hidden">
+      <img
+        src="/assets/media/drop.jpg"
+        alt={alt}
+        className={`template-img-primary h-full w-full object-cover transition-opacity duration-300 ${
+          swapped ? "opacity-0" : "opacity-100"
+        }`}
+      />
+      <img
+        src="/assets/templates/lily-frame.jpg"
+        alt={alt}
+        className={`template-img-secondary absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+          swapped ? "opacity-100" : "opacity-0"
+        }`}
+      />
+    </div>
+  );
+}
+
+export function TemplatesVariablesSection() {
+  const [swappedImg, setSwappedImg] = useState(false);
+  const [swappedHeadline, setSwappedHeadline] = useState(false);
+  const [swappedPalette, setSwappedPalette] = useState(false);
+
+  const boxBg = swappedPalette ? "#1c2b2c" : "#112a2b";
+  const btnBg = swappedPalette ? "#f97316" : "#eb4d28";
+
+  return (
+    <section
+      id="designSection"
+      className="relative w-full bg-[#f0f0eb] pt-20 md:pt-28 pb-24 md:pb-32 px-5 overflow-hidden"
+    >
+      <div className="mx-auto max-w-[1160px]">
+        {/* Header ABOVE .design-context so it scrolls smoothly UP out of view when .design-context pins */}
+        <div className="mx-auto max-w-[880px] text-center">
+          <h2 className="font-serif text-[32px] sm:text-[46px] md:text-[56px] lg:text-[62px] font-normal leading-[1.06] tracking-[-0.02em] text-[#111110] md:whitespace-nowrap">
+            Adapt, localize, and publish
+          </h2>
+          <p className="mt-4 text-[14px] md:text-[16px] leading-[1.55] text-[#242422]">
+            Lock brand rules into templates so local, global, and AI-assisted
+            teams create content that&apos;s on point.
+          </p>
+          <div className="mt-7">
+            <a
+              href="#publishSection"
+              className="inline-flex items-center justify-center rounded-full bg-[#111110] px-6 py-3 text-[13px] font-normal text-[#f0f0eb] hover:bg-[#242422] transition-colors"
+            >
+              Explore templates
+            </a>
+          </div>
+        </div>
+
+        {/* Pinned Interactive Drop + Cut-Reveal Stage */}
+        <div className="design-context relative mt-14 md:mt-16 min-h-[540px] md:min-h-[600px] flex flex-col items-center justify-end pt-10">
+          {/* Phase 1: Figma File Icon + Dashed Upload Template Box */}
+          <div className="design-figma-item absolute top-0 left-1/2 -translate-x-1/2 z-20 w-[86px] md:w-[98px] will-change-transform">
+            <img
+              src="/assets/templates/figma-file.svg"
+              alt="Figma template file"
+              className="w-full h-auto drop-shadow-sm"
+            />
+          </div>
+
+          <div className="design-drop-zone pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 w-[88%] max-w-[680px] h-[340px] md:h-[385px] rounded-xl border border-dashed border-[#a4a49e] bg-[#e1e1db] flex items-center justify-center">
+            <span className="design-drop-label font-serif text-[26px] md:text-[32px] font-light text-[#111110]">
+              Upload template
+            </span>
+          </div>
+
+          {/* Phase 2 & 3: Cut-Wipe Revealed Templates + Floating Variables Inspector */}
+          <div className="design-area relative z-10 w-full max-w-[1140px] grid grid-cols-1 lg:grid-cols-[1fr_255px] gap-6 items-center will-change-[clip-path,transform]">
+            {/* 4 Responsive Template Cards */}
+            <div className="grid grid-cols-1 md:grid-cols-[215px_325px] xl:grid-cols-[225px_345px_195px] gap-5 xl:gap-6 items-start justify-center">
+              {/* Card 1: Tall Vertical Poster */}
+              <div className="design-area-card rounded-md border border-[#deded7] bg-[#f4f4ef] p-3.5 shadow-[0_6px_22px_rgba(0,0,0,0.03)] will-change-transform">
+                <div className="overflow-hidden rounded-xl aspect-[1.15/1]">
+                  <TemplateMediaLayers
+                    alt="Poster template visual"
+                    swapped={swappedImg}
+                  />
+                </div>
+
+                <div
+                  className="mt-3 relative rounded-xl p-4 min-h-[195px] flex flex-col justify-between text-[#f0f0eb] transition-colors duration-300"
+                  style={{ backgroundColor: boxBg }}
+                >
+                  <div className="font-serif text-[26px] leading-[1.08] tracking-[-0.015em]">
+                    {swappedHeadline ? (
+                      <>
+                        Space for
+                        <br />
+                        innovation
+                      </>
+                    ) : (
+                      <>
+                        Move
+                        <br />
+                        Forwards
+                      </>
+                    )}
+                  </div>
+
+                  <div className="flex items-end justify-between pt-8">
+                    <span className="font-serif text-[16px] tracking-[-0.02em] text-[#f0f0eb]">
+                      nobrand<sup className="text-[9px]">®</sup>
+                    </span>
+                  </div>
+
+                  <div className="absolute bottom-0 right-0 rounded-tl-xl bg-[#f4f4ef] pl-2.5 pt-2.5">
+                    <span
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors duration-300"
+                      style={{ backgroundColor: btnBg }}
+                    >
+                      <HiArrowRight className="h-4 w-4" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Middle Column: Horizontal Card + Wide Banner */}
+              <div className="flex flex-col gap-5">
+                <div className="design-area-card rounded-md border border-[#deded7] bg-[#f4f4ef] p-3.5 shadow-[0_6px_22px_rgba(0,0,0,0.03)] will-change-transform">
+                  <div
+                    className="relative rounded-xl p-4 min-h-[168px] flex flex-col justify-between text-[#f0f0eb] transition-colors duration-300"
+                    style={{ backgroundColor: boxBg }}
+                  >
+                    <div className="font-serif text-[24px] leading-[1.08] tracking-[-0.015em] pr-24">
+                      {swappedHeadline ? (
+                        <>
+                          Space for
+                          <br />
+                          innovation
+                        </>
+                      ) : (
+                        <>
+                          Move
+                          <br />
+                          Forwards
+                        </>
+                      )}
+                    </div>
+
+                    <div className="pt-6">
+                      <span className="font-serif text-[15px] tracking-[-0.02em] text-[#f0f0eb]">
+                        nobrand<sup className="text-[9px]">®</sup>
+                      </span>
+                    </div>
+
+                    <div className="absolute top-0 right-0 w-[108px] h-[108px] rounded-bl-xl bg-[#f4f4ef] pl-2.5 pb-2.5">
+                      <div className="h-full w-full overflow-hidden rounded-lg">
+                        <TemplateMediaLayers
+                          alt="Horizontal template visual"
+                          swapped={swappedImg}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="absolute bottom-0 right-0 rounded-tl-xl bg-[#f4f4ef] pl-2.5 pt-2.5">
+                      <span
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white transition-colors duration-300"
+                        style={{ backgroundColor: btnBg }}
+                      >
+                        <HiArrowRight className="h-4 w-4" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="design-area-card rounded-md border border-[#deded7] bg-[#f4f4ef] p-3 shadow-[0_6px_22px_rgba(0,0,0,0.03)] will-change-transform">
+                  <div className="flex items-stretch gap-2.5">
+                    <div className="w-[74px] shrink-0 overflow-hidden rounded-lg">
+                      <TemplateMediaLayers
+                        alt="Banner template visual"
+                        swapped={swappedImg}
+                      />
+                    </div>
+                    <div
+                      className="relative flex-1 rounded-xl p-3.5 flex items-center justify-between text-[#f0f0eb] min-h-[82px] transition-colors duration-300"
+                      style={{ backgroundColor: boxBg }}
+                    >
+                      <div className="font-serif text-[21px] leading-[1.08] tracking-[-0.015em]">
+                        {swappedHeadline ? (
+                          <>
+                            Space for
+                            <br />
+                            innovation
+                          </>
+                        ) : (
+                          <>
+                            Move
+                            <br />
+                            Forwards
+                          </>
+                        )}
+                      </div>
+                      <span className="self-start font-serif text-[13px] text-[#f0f0eb]">
+                        nobrand<sup className="text-[8px]">®</sup>
+                      </span>
+
+                      <div className="absolute -bottom-1 -right-1 rounded-tl-xl bg-[#f4f4ef] pl-2 pt-2">
+                        <span
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-full text-white transition-colors duration-300"
+                          style={{ backgroundColor: btnBg }}
+                        >
+                          <HiArrowRight className="h-3.5 w-3.5" />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Peek Card 4 */}
+              <div className="design-area-card hidden xl:block rounded-md border border-[#deded7] bg-[#f4f4ef] p-3.5 shadow-[0_6px_22px_rgba(0,0,0,0.03)] overflow-hidden will-change-transform">
+                <div
+                  className="relative rounded-xl p-4 min-h-[245px] flex flex-col justify-between text-[#f0f0eb] transition-colors duration-300"
+                  style={{ backgroundColor: boxBg }}
+                >
+                  <div className="mt-24 font-serif text-[23px] leading-[1.08]">
+                    {swappedHeadline ? (
+                      <>
+                        Space for
+                        <br />
+                        innovation
+                      </>
+                    ) : (
+                      <>
+                        Move
+                        <br />
+                        Forwards
+                      </>
+                    )}
+                  </div>
+                  <span className="font-serif text-[14px]">
+                    nobrand<sup className="text-[8px]">®</sup>
+                  </span>
+                  <div className="absolute top-0 right-0 w-[96px] h-[96px] rounded-bl-xl bg-[#f4f4ef] pl-2.5 pb-2.5">
+                    <div className="h-full w-full overflow-hidden rounded-lg">
+                      <TemplateMediaLayers
+                        alt="Peek template visual"
+                        swapped={swappedImg}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Variables Inspector Panel (enters AFTER the cut reveal) */}
+            <aside className="design-area-sidebar hidden lg:block w-[255px] rounded-2xl bg-white p-4 shadow-[0_18px_50px_rgba(0,0,0,0.1)] border border-black/5 will-change-[transform,opacity,filter]">
+              <div className="text-[12.5px] font-medium text-[#111110] mb-3.5">
+                Variables
+              </div>
+
+              <div className="space-y-2.5">
+                <button
+                  type="button"
+                  onClick={() => setSwappedPalette((v) => !v)}
+                  className="design-config w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center justify-between text-[11px] text-[#242422] mb-2">
+                    <span>Logo, Text, Background</span>
+                    <span className="flex items-center gap-1.5 text-[#5c5c58]">
+                      <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
+                      <span className="text-[#4f46e5]">12</span>
+                      <LuTrash2 className="h-3 w-3" />
+                    </span>
+                  </div>
+                  <div className="h-6 w-full rounded bg-[#f0f0eb] border border-black/10" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSwappedPalette((v) => !v)}
+                  className="design-config w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center justify-between text-[11px] text-[#242422] mb-2">
+                    <span>Button</span>
+                    <span className="flex items-center gap-1.5 text-[#5c5c58]">
+                      <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
+                      <span className="text-[#4f46e5]">4</span>
+                      <LuTrash2 className="h-3 w-3" />
+                    </span>
+                  </div>
+                  <div
+                    className="h-6 w-full rounded transition-colors"
+                    style={{ backgroundColor: btnBg }}
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSwappedPalette((v) => !v)}
+                  className="design-config w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center justify-between text-[11px] text-[#111110] mb-2">
+                    <span>Box</span>
+                    <span className="flex items-center gap-1.5 text-[#5c5c58]">
+                      <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
+                      <span className="text-[#4f46e5]">4</span>
+                      <LuTrash2 className="h-3 w-3" />
+                    </span>
+                  </div>
+                  <div
+                    className="h-6 w-full rounded transition-colors"
+                    style={{ backgroundColor: boxBg }}
+                  />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSwappedHeadline((v) => !v)}
+                  className="design-config w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center justify-between text-[11px] text-[#242422] mb-2">
+                    <span>Headline</span>
+                    <span className="flex items-center gap-1.5 text-[#5c5c58]">
+                      <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
+                      <span className="text-[#4f46e5]">4</span>
+                      <LuTrash2 className="h-3 w-3" />
+                    </span>
+                  </div>
+                  <div className="rounded bg-[#f8f8f5] py-1.5 text-center text-[11px] text-[#111110] border border-black/5">
+                    {swappedHeadline ? "Space for innovation" : "Move Forwards"}
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSwappedImg((v) => !v)}
+                  className="design-config design-config-img-btn w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center justify-between text-[11px] text-[#242422] mb-2">
+                    <span>Image</span>
+                    <span className="flex items-center gap-1.5 text-[#5c5c58]">
+                      <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
+                      <span className="text-[#4f46e5]">4</span>
+                      <LuTrash2 className="h-3 w-3" />
+                    </span>
+                  </div>
+                  <div className="mx-auto h-16 w-16 overflow-hidden rounded bg-[#d7d7d0]">
+                    <TemplateMediaLayers
+                      alt="Variable image preview"
+                      swapped={swappedImg}
+                    />
+                  </div>
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
