@@ -3,6 +3,16 @@
 import React from "react";
 import Marquee from "react-fast-marquee";
 import { LuPlus } from "react-icons/lu";
+import {
+  SiAutodesk,
+  SiBlender,
+  SiDocker,
+  SiKubernetes,
+  SiNvidia,
+  SiPytorch,
+  SiPython,
+  SiRos,
+} from "react-icons/si";
 
 const FORMAT_TILES = ["ROS2", "URDF", "STEP", "MCAP", "ONNX", "PCD", "YAML", "USD"];
 
@@ -15,36 +25,46 @@ const KIT_TILES = [
   "Cell Calibration",
 ];
 
-const INTEGRATION_LOGOS = [
-  { name: "Figma", src: "/assets/integrations/figma.png" },
-  { name: "Getty Images", src: "/assets/integrations/gettyimages.png" },
-  { name: "Google", src: "/assets/integrations/google.png" },
-  { name: "Okta", src: "/assets/integrations/okta.png" },
-  { name: "HubSpot", src: "/assets/integrations/hubspot.png" },
-  { name: "Webflow", src: "/assets/integrations/webflow.png" },
-  { name: "Adobe Creative Cloud", src: "/assets/integrations/adobe-cc.png" },
-  { name: "Sketch", src: "/assets/integrations/sketch.png" },
-  { name: "WordPress", src: "/assets/integrations/wordpress.png" },
+type IntegrationTool =
+  | { name: string; kind: "img"; src: string }
+  | {
+      name: string;
+      kind: "icon";
+      Icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
+      color: string;
+    };
+
+const INTEGRATION_TOOLS: IntegrationTool[] = [
+  { name: "ROS", kind: "icon", Icon: SiRos, color: "#22314E" },
+  { name: "NVIDIA Isaac", kind: "icon", Icon: SiNvidia, color: "#76B900" },
+  { name: "PyTorch", kind: "icon", Icon: SiPytorch, color: "#EE4C2C" },
+  { name: "Autodesk", kind: "icon", Icon: SiAutodesk, color: "#0696D7" },
+  { name: "Docker", kind: "icon", Icon: SiDocker, color: "#2496ED" },
+  { name: "Google", kind: "img", src: "/assets/integrations/google.png" },
+  { name: "Okta", kind: "img", src: "/assets/integrations/okta.png" },
+  { name: "Blender", kind: "icon", Icon: SiBlender, color: "#EA7600" },
+  { name: "Python", kind: "icon", Icon: SiPython, color: "#3776AB" },
+  { name: "Kubernetes", kind: "icon", Icon: SiKubernetes, color: "#326CE5" },
 ];
 
 export function EverywhereMarqueeSection() {
   return (
     <section
       id="publishSection"
-      className="w-full bg-[#f0f0eb] py-24 md:py-32 overflow-hidden"
+      className="w-full bg-[#f0f0eb] py-20 md:py-28 overflow-hidden"
     >
-      <div className="mx-auto max-w-[960px] px-5 text-center mb-14 md:mb-16">
+      <div className="mx-auto max-w-[1040px] px-5 text-center mb-12 md:mb-14">
         <h2 className="font-serif text-[32px] sm:text-[46px] md:text-[56px] lg:text-[62px] font-normal leading-[1.06] tracking-[-0.02em] text-[#111110] md:whitespace-nowrap">
           Everywhere robots work
         </h2>
-        <p className="mt-4 text-[14px] md:text-[16px] leading-[1.55] text-[#242422]">
+        <p className="mt-3.5 text-[13px] md:text-[14px] leading-[1.5] text-[#242422] lg:whitespace-nowrap">
           One source of truth, wired into everything: your CAD, sim tools, and
           every onboard agent via MCP and API.
         </p>
-        <div className="mt-7">
+        <div className="mt-6">
           <a
             href="#footer"
-            className="inline-flex items-center justify-center rounded-full bg-[#111110] px-6 py-3 text-[13px] font-normal text-[#f0f0eb] hover:bg-[#242422] transition-colors"
+            className="inline-flex items-center justify-center rounded-full bg-[#111110] px-5.5 py-2.5 text-[12.5px] font-normal text-[#f0f0eb] hover:bg-[#242422] transition-colors"
           >
             Browse integrations
           </a>
@@ -52,7 +72,7 @@ export function EverywhereMarqueeSection() {
       </div>
 
       {/* 3 Marquee Rows */}
-      <div className="space-y-4 md:space-y-5">
+      <div className="space-y-3.5 md:space-y-4">
         {/* Row 1: File Formats */}
         <Marquee
           speed={36}
@@ -60,36 +80,36 @@ export function EverywhereMarqueeSection() {
           autoFill={true}
           gradient={true}
           gradientColor="#f0f0eb"
-          gradientWidth={60}
+          gradientWidth={40}
         >
           {FORMAT_TILES.map((fmt) => (
             <div
               key={fmt}
-              className="mx-2.5 flex h-[155px] md:h-[175px] w-[132px] md:w-[152px] items-center justify-center rounded-xl bg-[#e3e3dd] text-[16px] font-normal text-[#111110]"
+              className="mx-2 flex h-[132px] md:h-[148px] w-[96px] md:w-[108px] items-center justify-center rounded-[6px] bg-[#e6e6e0] text-[13px] md:text-[14px] font-normal text-[#111110]"
             >
               {fmt}
             </div>
           ))}
         </Marquee>
 
-        {/* Row 2: Brand Kits */}
+        {/* Row 2: Robotics Kits */}
         <Marquee
           speed={32}
           direction="right"
           autoFill={true}
           gradient={true}
           gradientColor="#f0f0eb"
-          gradientWidth={60}
+          gradientWidth={40}
         >
           {KIT_TILES.map((kit) => (
             <div
               key={kit}
-              className="mx-2.5 flex h-[116px] md:h-[126px] min-w-[225px] md:min-w-[255px] flex-col justify-between rounded-xl bg-[#e3e3dd] p-4"
+              className="mx-2 flex h-[102px] md:h-[114px] min-w-[192px] md:min-w-[214px] flex-col justify-between rounded-[6px] bg-[#e6e6e0] p-3.5 md:p-4"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#d2d2cb] text-[#111110]">
-                <LuPlus className="h-4 w-4" />
+              <span className="inline-flex h-6 w-6 md:h-7 md:w-7 items-center justify-center rounded-full bg-[#d4d4cd] text-[#111110]">
+                <LuPlus className="h-3.5 w-3.5" />
               </span>
-              <span className="text-[14px] md:text-[15px] text-[#111110]">
+              <span className="text-[13px] md:text-[13.5px] text-[#111110]">
                 {kit}
               </span>
             </div>
@@ -103,18 +123,27 @@ export function EverywhereMarqueeSection() {
           autoFill={true}
           gradient={true}
           gradientColor="#f0f0eb"
-          gradientWidth={60}
+          gradientWidth={40}
         >
-          {INTEGRATION_LOGOS.map((app) => (
+          {INTEGRATION_TOOLS.map((tool) => (
             <div
-              key={app.name}
-              className="mx-2.5 flex h-[138px] md:h-[152px] w-[138px] md:w-[152px] items-center justify-center rounded-xl bg-[#e3e3dd] p-8"
+              key={tool.name}
+              title={tool.name}
+              className="mx-2 flex h-[104px] md:h-[116px] w-[104px] md:w-[116px] items-center justify-center rounded-[6px] bg-[#e6e6e0] p-6 md:p-7"
             >
-              <img
-                src={app.src}
-                alt={app.name}
-                className="h-12 w-12 md:h-14 md:w-14 object-contain"
-              />
+              {tool.kind === "img" ? (
+                <img
+                  src={tool.src}
+                  alt={tool.name}
+                  className="h-10 w-10 md:h-11 md:w-11 object-contain"
+                />
+              ) : (
+                <tool.Icon
+                  aria-label={tool.name}
+                  className="h-10 w-10 md:h-11 md:w-11"
+                  style={{ color: tool.color }}
+                />
+              )}
             </div>
           ))}
         </Marquee>
