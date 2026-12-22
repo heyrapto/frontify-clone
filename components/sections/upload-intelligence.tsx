@@ -127,10 +127,10 @@ export function UploadIntelligenceSection() {
               <span>Media</span>
             </div>
 
-            {/* Center drop target marker for floating card stack */}
+            {/* Center drop target marker for floating card stack (160x130 matches initial fan card) */}
             <div
               id="upload-drop-target"
-              className="pointer-events-none absolute left-1/2 top-[43%] -translate-x-1/2 -translate-y-1/2 w-[180px] sm:w-[205px] h-[142px] sm:h-[162px]"
+              className="pointer-events-none absolute left-1/2 top-[43%] -translate-x-1/2 -translate-y-1/2 w-[160px] h-[130px]"
             />
 
             {/* "Upload files" prompt inside dropzone (fades out as cards fan out) */}
@@ -144,10 +144,10 @@ export function UploadIntelligenceSection() {
                 <div
                   key={item.id}
                   data-card-index={idx}
-                  className="upload-grid-card group flex w-[114px] md:w-[118px] flex-col items-start will-change-transform"
+                  className="upload-grid-card group flex w-[116px] flex-col items-center will-change-transform"
                   style={{ zIndex: 10 - idx }}
                 >
-                  <div className="upload-card-thumb relative w-full h-[126px] md:h-[130px] overflow-hidden rounded-[6px] border border-black/10 shadow-[0_6px_18px_rgba(0,0,0,0.08)] bg-[#d7d7d0] transition-transform duration-500 group-hover:rotate-0">
+                  <div className="upload-card-thumb relative w-[116px] h-[130px] overflow-hidden rounded-[8px] border border-[#cbcbc5] shadow-[0_6px_18px_rgba(0,0,0,0.08)] bg-[#d7d7d0] transition-transform duration-500 group-hover:rotate-0">
                     <img
                       src={item.src}
                       alt={item.title}

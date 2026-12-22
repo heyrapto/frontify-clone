@@ -203,45 +203,52 @@ export function AskFetchEngineSection() {
               {ENGINE_CARDS.map((card) => (
                 <div
                   key={card.id}
+                  id={card.isDropCard ? "engine-drop-slot" : undefined}
                   className="relative aspect-[290/226] w-full perspective-1000"
                 >
-                  {/* Placeholder slot stays behind when Card 1 detaches & drops to Guidelines */}
+                  {/* Placeholder background stays behind when Card 1 detaches & drops to Guidelines */}
                   {card.isDropCard && (
                     <div
-                      id="engine-drop-slot"
                       className="absolute inset-0 rounded-[4px] bg-[#e5e5df]"
                       aria-hidden="true"
                     />
                   )}
 
                   <div
-                    id={card.isDropCard ? "engine-drop-card" : undefined}
-                    className="engine-result-card relative h-full w-full preserve-3d will-change-transform"
+                    id={card.isDropCard ? "engine-drop-mover" : undefined}
+                    className={
+                      card.isDropCard
+                        ? "absolute inset-0 z-40 will-change-transform"
+                        : "h-full w-full"
+                    }
                   >
-                    {/* Front face (initial pre-search image) */}
-                    <div className="engine-card-front absolute inset-0 overflow-hidden rounded-[4px] border border-[#cbcbc5] backface-hidden">
-                      <img
-                        src={card.frontSrc}
-                        alt={card.alt}
-                        className="h-full w-full object-cover"
-                      />
-                    </div>
-
-                    {/* Back face (revealed after 3D flip) */}
                     <div
-                      className="engine-card-back absolute inset-0 overflow-hidden rounded-[4px] border border-[#cbcbc5] backface-hidden rotate-y-180"
+                      id={card.isDropCard ? "engine-drop-card" : undefined}
+                      className="engine-result-card relative h-full w-full preserve-3d will-change-transform"
                     >
-                      <img
-                        src={card.backSrc}
-                        alt={card.alt}
-                        className="h-full w-full object-cover"
-                      />
+                      {/* Front face (initial pre-search image) */}
+                      <div className="engine-card-front absolute inset-0 overflow-hidden rounded-[4px] border border-[#cbcbc5] backface-hidden">
+                        <img
+                          src={card.frontSrc}
+                          alt={card.alt}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
 
-                      {card.isDropCard && (
-                        <span className="engine-drop-check absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#b60ae3] shadow-md opacity-0">
-                          <BsCheckCircleFill className="h-7 w-7" />
-                        </span>
-                      )}
+                      {/* Back face (revealed after 3D flip) */}
+                      <div className="engine-card-back absolute inset-0 overflow-hidden rounded-[4px] border border-[#cbcbc5] backface-hidden rotate-y-180">
+                        <img
+                          src={card.backSrc}
+                          alt={card.alt}
+                          className="h-full w-full object-cover"
+                        />
+
+                        {card.isDropCard && (
+                          <span className="engine-drop-check absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#b60ae3] shadow-md opacity-0">
+                            <BsCheckCircleFill className="h-7 w-7" />
+                          </span>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </div>

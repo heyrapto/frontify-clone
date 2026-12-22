@@ -76,19 +76,6 @@ export function LandingExperience() {
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 768px)", () => {
-        const contentEl = contentRef.current!;
-
-        const getRelRect = (el: HTMLElement) => {
-          const cRect = contentEl.getBoundingClientRect();
-          const eRect = el.getBoundingClientRect();
-          return {
-            x: eRect.left - cRect.left,
-            y: eRect.top - cRect.top,
-            width: eRect.width,
-            height: eRect.height,
-          };
-        };
-
         // ------------------------------------------------------------------
         // A. HERO DRAGGABLE SELECTION -> CONTINUOUS ZOOM-OUT -> UPLOAD DROPZONE
         //    Uses width/height + --clip-* inset on the full-bleed cover boxes:
@@ -238,7 +225,7 @@ export function LandingExperience() {
           });
 
           // ONE single continuous motion (ease: "none") from Hero box -> Upload dropzone!
-          // Animating width/height + object-cover prevents ANY stretching at any scroll %
+          // Ends at 1.00 right when #mediaboxPin pins at center 52%, matching gridCards[0] 160x130px 1:1
           heroToUploadTl
             .to(
               ".hero-frame-pills",
@@ -281,7 +268,7 @@ export function LandingExperience() {
                 "--clip-right": "0%",
                 "--clip-bottom": "0%",
                 "--clip-left": "0%",
-                duration: 0.96,
+                duration: 1,
                 ease: "none",
               },
               0
@@ -307,7 +294,7 @@ export function LandingExperience() {
                 "--clip-right": "4%",
                 "--clip-bottom": "0%",
                 "--clip-left": "4%",
-                duration: 0.96,
+                duration: 1,
                 ease: "none",
               },
               0
@@ -333,21 +320,10 @@ export function LandingExperience() {
                 "--clip-right": "8%",
                 "--clip-bottom": "0%",
                 "--clip-left": "8%",
-                duration: 0.96,
+                duration: 1,
                 ease: "none",
               },
               0
-            )
-            // Seamless handoff to Upload grid
-            .to(
-              [box1, box2, box3],
-              { opacity: 0, duration: 0.02, ease: "none" },
-              0.96
-            )
-            .to(
-              ".upload-cards-grid",
-              { opacity: 1, duration: 0.02, ease: "none" },
-              0.96
             );
         }
 
@@ -364,26 +340,33 @@ export function LandingExperience() {
         if (uploadGrid && gridCards.length > 0 && dropTarget) {
           const getCenterOffset = (card: HTMLElement, index: number) => {
             const dRect = dropTarget.getBoundingClientRect();
-            const cRect = card.getBoundingClientRect();
+            const thumb = card.querySelector<HTMLElement>(".upload-card-thumb")!;
+            const tRect = thumb.getBoundingClientRect();
             const dx = dRect.left + dRect.width / 2;
             const dy = dRect.top + dRect.height / 2;
-            const cx = cRect.left + cRect.width / 2;
-            const cy = cRect.top + cRect.height / 2;
-            const stackOffsetY = -Math.min(index, 2) * 5;
+            const cx = tRect.left + tRect.width / 2;
+            const cy = tRect.top + tRect.height / 2;
+            const stackOffsetY = -Math.min(index, 2) * 6;
             return {
               x: dx - cx,
               y: dy - cy + stackOffsetY,
             };
           };
 
+          // Initial state of Upload grid matches box1..3 EXACTLY (160x130, dotted white border)
           gsap.set(uploadGrid, { opacity: 0 });
           gsap.set(gridCards, {
             x: (i, el) => getCenterOffset(el as HTMLElement, i).x,
             y: (i, el) => getCenterOffset(el as HTMLElement, i).y,
-            scale: (i) => (i === 0 ? 1.0 : 0.94 - i * 0.02),
             opacity: (i) => (i < 3 ? 1 : 0),
           });
-          gsap.set(gridThumbs, { rotation: 0 });
+          gsap.set(gridThumbs, {
+            width: (i) => (i === 0 ? 160 : i === 1 ? 147 : 134),
+            height: 130,
+            rotation: 0,
+            borderStyle: "dotted",
+            borderColor: "rgba(255,255,255,0.92)",
+          });
           gsap.set(".upload-card-label-window", { opacity: 0 });
           gsap.set(labelTracks, { yPercent: 0 });
           gsap.set(".upload-status-bar", { opacity: 0, y: 12 });
@@ -398,6 +381,18 @@ export function LandingExperience() {
               scrub: 0.75,
               invalidateOnRefresh: true,
               anticipatePin: 1,
+              onEnter: () => {
+                if (box1 && box2 && box3) {
+                  gsap.set([box1, box2, box3], { autoAlpha: 0 });
+                }
+                gsap.set(uploadGrid, { opacity: 1 });
+              },
+              onLeaveBack: () => {
+                if (box1 && box2 && box3) {
+                  gsap.set([box1, box2, box3], { autoAlpha: 1 });
+                }
+                gsap.set(uploadGrid, { opacity: 0 });
+              },
             },
           });
 
@@ -426,7 +421,6 @@ export function LandingExperience() {
               {
                 x: 0,
                 y: 0,
-                scale: 1,
                 opacity: 1,
                 duration: 0.55,
                 stagger: 0.025,
@@ -437,11 +431,15 @@ export function LandingExperience() {
             .to(
               gridThumbs,
               {
+                width: 116,
+                height: 130,
                 rotation: 6,
-                duration: 0.5,
+                borderStyle: "solid",
+                borderColor: "#cbcbc5",
+                duration: 0.52,
                 ease: "power2.out",
               },
-              0.15
+              0.08
             )
             .to(
               ".upload-status-bar",
@@ -607,43 +605,40 @@ export function LandingExperience() {
         }
 
         // ------------------------------------------------------------------
-        // D. DROP FLIPPED CARD 1 INTO GUIDELINES PORTAL SLOT
-        //    (scrub: true with 0 lag + completes before #guidelinesSection pins at top 72px = ZERO jump!)
+        // D. DROP FLIPPED CARD 1 DIRECTLY FROM ITS SLOT INTO GUIDELINES PORTAL
+        //    (#engine-drop-mover starts at x:0, y:0 inside #engine-drop-slot, so
+        //     ZERO lift-off jump; pinRemaining ensures exact delta at any scroll!)
         // ------------------------------------------------------------------
         const engineDropSlot = document.getElementById("engine-drop-slot");
-        const engineDropCard = document.getElementById("engine-drop-card");
+        const engineDropMover = document.getElementById("engine-drop-mover");
         const guidelinesTarget = document.getElementById(
           "guidelines-drop-target"
         );
         const guidelinesImg = document.querySelector<HTMLElement>(
           ".guidelines-drop-img"
         );
-        const transferCard = document.getElementById("guidelines-transfer-card");
 
-        if (
-          engineDropSlot &&
-          engineDropCard &&
-          guidelinesTarget &&
-          guidelinesImg &&
-          transferCard
-        ) {
-          let cachedStart = getRelRect(engineDropSlot);
-          let cachedEnd = getRelRect(guidelinesTarget);
+        const engineSt = ScrollTrigger.getAll().find(
+          (st) => st.vars.trigger === enginePin
+        );
 
-          const measureTransfer = () => {
-            cachedStart = getRelRect(engineDropSlot);
-            cachedEnd = getRelRect(guidelinesTarget);
+        if (engineDropSlot && engineDropMover && guidelinesTarget && guidelinesImg) {
+          const getMoverMetrics = () => {
+            const sRect = engineDropSlot.getBoundingClientRect();
+            const tRect = guidelinesTarget.getBoundingClientRect();
+            const pinRemaining = engineSt
+              ? Math.max(0, 1 - engineSt.progress) *
+                (engineSt.end - engineSt.start)
+              : 0;
+            return {
+              dx: tRect.left - sRect.left,
+              dy: tRect.top - sRect.top - pinRemaining,
+              startW: sRect.width,
+              startH: sRect.height,
+              endW: tRect.width,
+              endH: tRect.height,
+            };
           };
-
-          measureTransfer();
-
-          gsap.set(transferCard, {
-            autoAlpha: 0,
-            x: () => cachedStart.x,
-            y: () => cachedStart.y,
-            width: () => cachedStart.width,
-            height: () => cachedStart.height,
-          });
 
           const dropTl = gsap.timeline({
             scrollTrigger: {
@@ -652,28 +647,26 @@ export function LandingExperience() {
               end: "top 96px",
               scrub: true,
               invalidateOnRefresh: true,
-              onRefresh: measureTransfer,
               onEnter: () => {
-                measureTransfer();
-                gsap.set(engineDropCard, { autoAlpha: 0 });
-                gsap.set(transferCard, { autoAlpha: 1 });
+                gsap.set(engineDropMover, { autoAlpha: 1 });
                 gsap.set(guidelinesImg, { opacity: 0 });
                 if (dropCheck) {
                   gsap.to(dropCheck, { autoAlpha: 0, duration: 0.15 });
                 }
               },
               onLeave: () => {
-                gsap.set(transferCard, { autoAlpha: 0 });
+                gsap.set(engineDropMover, { autoAlpha: 0 });
                 gsap.set(guidelinesImg, { opacity: 1 });
               },
               onEnterBack: () => {
-                measureTransfer();
-                gsap.set(transferCard, { autoAlpha: 1 });
+                gsap.set(engineDropMover, { autoAlpha: 1 });
                 gsap.set(guidelinesImg, { opacity: 0 });
               },
               onLeaveBack: () => {
-                gsap.set(transferCard, { autoAlpha: 0 });
-                gsap.set(engineDropCard, { autoAlpha: 1 });
+                gsap.set(engineDropMover, {
+                  autoAlpha: 1,
+                  clearProps: "x,y,width,height",
+                });
                 gsap.set(guidelinesImg, { opacity: 0 });
                 if (dropCheck) {
                   gsap.to(dropCheck, { autoAlpha: 1, duration: 0.15 });
@@ -683,18 +676,18 @@ export function LandingExperience() {
           });
 
           dropTl.fromTo(
-            transferCard,
+            engineDropMover,
             {
-              x: () => cachedStart.x,
-              y: () => cachedStart.y,
-              width: () => cachedStart.width,
-              height: () => cachedStart.height,
+              x: 0,
+              y: 0,
+              width: () => getMoverMetrics().startW,
+              height: () => getMoverMetrics().startH,
             },
             {
-              x: () => cachedEnd.x,
-              y: () => cachedEnd.y,
-              width: () => cachedEnd.width,
-              height: () => cachedEnd.height,
+              x: () => getMoverMetrics().dx,
+              y: () => getMoverMetrics().dy,
+              width: () => getMoverMetrics().endW,
+              height: () => getMoverMetrics().endH,
               ease: "none",
             }
           );
@@ -941,19 +934,6 @@ export function LandingExperience() {
           id="smooth-content"
           className="relative bg-[#f0f0eb]"
         >
-          {/* Ask for it -> Guidelines Transfer Card (width/height + object-cover, zero stretch & zero jump) */}
-          <div
-            id="guidelines-transfer-card"
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 z-40 overflow-hidden rounded-[6px] opacity-0 shadow-[0_14px_38px_rgba(0,0,0,0.16)] will-change-transform hidden md:block"
-          >
-            <img
-              src="/assets/media/drop.jpg"
-              alt=""
-              className="h-full w-full object-cover"
-            />
-          </div>
-
           <main>
             <HeroSection />
             <PartnerMarquee />
