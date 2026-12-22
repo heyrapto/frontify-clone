@@ -37,9 +37,9 @@ const verdana = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Frontify — Brand intelligence for the AI era",
+  title: "Strata — Robot intelligence for the field",
   description:
-    "Where your guidelines, assets, and brand knowledge live. Structured for humans, readable by AI.",
+    "Where your runbooks, logs, and robot knowledge live. Built for engineers, readable by fleets.",
 };
 
 export default function RootLayout({

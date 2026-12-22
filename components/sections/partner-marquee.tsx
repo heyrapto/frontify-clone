@@ -17,7 +17,7 @@ const PARTNER_LOGOS = [
 export function PartnerMarquee() {
   return (
     <section
-      aria-label="Trusted by leading brands"
+      aria-label="Trusted by leading fleets"
       className="relative z-10 w-full bg-[#f0f0eb] py-16 md:py-24"
     >
       <Marquee

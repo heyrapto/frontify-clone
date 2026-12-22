@@ -48,18 +48,18 @@ export function TemplatesVariablesSection() {
         {/* Header ABOVE .design-context so it scrolls smoothly UP out of view when .design-context pins */}
         <div className="mx-auto max-w-[880px] text-center">
           <h2 className="font-serif text-[32px] sm:text-[46px] md:text-[56px] lg:text-[62px] font-normal leading-[1.06] tracking-[-0.02em] text-[#111110] md:whitespace-nowrap">
-            Adapt, localize, and publish
+            Adapt, configure, and deploy
           </h2>
           <p className="mt-4 text-[14px] md:text-[16px] leading-[1.55] text-[#242422]">
-            Lock brand rules into templates so local, global, and AI-assisted
-            teams create content that&apos;s on point.
+            Lock safety rules into profiles so site, global, and automated teams
+            ship setups that hold up cleanly.
           </p>
           <div className="mt-7">
             <a
               href="#publishSection"
               className="inline-flex items-center justify-center rounded-full bg-[#111110] px-6 py-3 text-[13px] font-normal text-[#f0f0eb] hover:bg-[#242422] transition-colors"
             >
-              Explore templates
+              Explore profiles
             </a>
           </div>
         </div>
@@ -77,7 +77,7 @@ export function TemplatesVariablesSection() {
 
           <div className="design-drop-zone pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 w-[88%] max-w-[680px] h-[340px] md:h-[385px] rounded-xl border border-dashed border-[#a4a49e] bg-[#e1e1db] flex items-center justify-center">
             <span className="design-drop-label font-serif text-[26px] md:text-[32px] font-light text-[#111110]">
-              Upload template
+              Upload profile
             </span>
           </div>
 
@@ -101,15 +101,15 @@ export function TemplatesVariablesSection() {
                   <div className="font-serif text-[26px] leading-[1.08] tracking-[-0.015em]">
                     {swappedHeadline ? (
                       <>
-                        Space for
+                        Built for
                         <br />
-                        innovation
+                        autonomy
                       </>
                     ) : (
                       <>
-                        Move
+                        Hold
                         <br />
-                        Forwards
+                        Steady
                       </>
                     )}
                   </div>
@@ -141,15 +141,15 @@ export function TemplatesVariablesSection() {
                     <div className="font-serif text-[24px] leading-[1.08] tracking-[-0.015em] pr-24">
                       {swappedHeadline ? (
                         <>
-                          Space for
+                          Built for
                           <br />
-                          innovation
+                          autonomy
                         </>
                       ) : (
                         <>
-                          Move
+                          Hold
                           <br />
-                          Forwards
+                          Steady
                         </>
                       )}
                     </div>
@@ -195,15 +195,15 @@ export function TemplatesVariablesSection() {
                       <div className="font-serif text-[21px] leading-[1.08] tracking-[-0.015em]">
                         {swappedHeadline ? (
                           <>
-                            Space for
+                            Built for
                             <br />
-                            innovation
+                            autonomy
                           </>
                         ) : (
                           <>
-                            Move
+                            Hold
                             <br />
-                            Forwards
+                            Steady
                           </>
                         )}
                       </div>
@@ -233,15 +233,15 @@ export function TemplatesVariablesSection() {
                   <div className="mt-24 font-serif text-[23px] leading-[1.08]">
                     {swappedHeadline ? (
                       <>
-                        Space for
+                        Built for
                         <br />
-                        innovation
+                        autonomy
                       </>
                     ) : (
                       <>
-                        Move
+                        Hold
                         <br />
-                        Forwards
+                        Steady
                       </>
                     )}
                   </div>
@@ -263,7 +263,7 @@ export function TemplatesVariablesSection() {
             {/* Right Variables Inspector Panel (enters AFTER the cut reveal) */}
             <aside className="design-area-sidebar hidden lg:block w-[255px] rounded-2xl bg-white p-4 shadow-[0_18px_50px_rgba(0,0,0,0.1)] border border-black/5 will-change-[transform,opacity,filter]">
               <div className="text-[12.5px] font-medium text-[#111110] mb-3.5">
-                Variables
+                Parameters
               </div>
 
               <div className="space-y-2.5">
@@ -273,7 +273,7 @@ export function TemplatesVariablesSection() {
                   className="design-config w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center justify-between text-[11px] text-[#242422] mb-2">
-                    <span>Logo, Text, Background</span>
+                    <span>Zone, Label, Enclosure</span>
                     <span className="flex items-center gap-1.5 text-[#5c5c58]">
                       <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
                       <span className="text-[#4f46e5]">12</span>
@@ -289,7 +289,7 @@ export function TemplatesVariablesSection() {
                   className="design-config w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center justify-between text-[11px] text-[#242422] mb-2">
-                    <span>Button</span>
+                    <span>Beacon</span>
                     <span className="flex items-center gap-1.5 text-[#5c5c58]">
                       <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
                       <span className="text-[#4f46e5]">4</span>
@@ -308,7 +308,7 @@ export function TemplatesVariablesSection() {
                   className="design-config w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center justify-between text-[11px] text-[#111110] mb-2">
-                    <span>Box</span>
+                    <span>Bay</span>
                     <span className="flex items-center gap-1.5 text-[#5c5c58]">
                       <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
                       <span className="text-[#4f46e5]">4</span>
@@ -327,7 +327,7 @@ export function TemplatesVariablesSection() {
                   className="design-config w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center justify-between text-[11px] text-[#242422] mb-2">
-                    <span>Headline</span>
+                    <span>Mode Tag</span>
                     <span className="flex items-center gap-1.5 text-[#5c5c58]">
                       <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
                       <span className="text-[#4f46e5]">4</span>
@@ -335,7 +335,7 @@ export function TemplatesVariablesSection() {
                     </span>
                   </div>
                   <div className="rounded bg-[#f8f8f5] py-1.5 text-center text-[11px] text-[#111110] border border-black/5">
-                    {swappedHeadline ? "Space for innovation" : "Move Forwards"}
+                    {swappedHeadline ? "Built for autonomy" : "Hold Steady"}
                   </div>
                 </button>
 
@@ -345,7 +345,7 @@ export function TemplatesVariablesSection() {
                   className="design-config design-config-img-btn w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center justify-between text-[11px] text-[#242422] mb-2">
-                    <span>Image</span>
+                    <span>Sensor</span>
                     <span className="flex items-center gap-1.5 text-[#5c5c58]">
                       <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
                       <span className="text-[#4f46e5]">4</span>

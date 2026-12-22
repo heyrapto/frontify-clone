@@ -538,7 +538,7 @@ export function LandingExperience() {
             );
           }
 
-          const queryText = "Relaxed aspirational portrait";
+          const queryText = "Rainy loading dock grasp fail";
           const typeState = { len: 0 };
 
           const engineTl = gsap.timeline({

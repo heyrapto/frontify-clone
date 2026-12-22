@@ -15,24 +15,24 @@ const MENU_ORDER: MenuKey[] = [
 
 const PLATFORM_LINKS = [
   {
-    title: "Digital Asset Management",
-    desc: "Find, manage, and share brand assets",
+    title: "Fleet Asset Management",
+    desc: "Find, manage, and share sensor logs",
   },
   {
     title: "AI",
-    desc: "Built-in intelligence for your brand",
+    desc: "Built-in intelligence for your fleet",
   },
   {
-    title: "Guidelines",
-    desc: "One home for your brand guidelines",
+    title: "Runbooks",
+    desc: "One home for your safety runbooks",
   },
   {
-    title: "Templates",
-    desc: "Create and scale on-brand content",
+    title: "Profiles",
+    desc: "Build and scale tested configs",
   },
   {
     title: "Analytics",
-    desc: "See what's working across your brand.",
+    desc: "See what's working across your fleet.",
   },
   {
     title: "Integrations",
@@ -42,34 +42,34 @@ const PLATFORM_LINKS = [
 
 const PARTNERSHIP_LINKS = [
   {
-    title: "Frontify for Agencies",
-    desc: "Build, manage and grow client brands.",
+    title: "Strata for Integrators",
+    desc: "Build, tune, and deploy client fleets.",
   },
   {
     title: "Become a partner",
-    desc: "Get qualified to deliver Frontify to clients",
+    desc: "Get qualified to deliver Strata to fleets",
   },
   {
     title: "Partner directory",
-    desc: "Browse expert agencies and brand consultants",
+    desc: "Browse system integrators and field experts",
   },
 ];
 
 const RESOURCE_LINKS_LEFT = [
-  { title: "Blog", desc: "Read the latest from Frontify" },
+  { title: "Blog", desc: "Read the latest from Strata" },
   {
     title: "Webinars and events",
     desc: "Attend webinars and meet us at events",
   },
-  { title: "Guides", desc: "Insights and best practices for brand teams" },
+  { title: "Guides", desc: "Insights and best practices for ops teams" },
   {
-    title: "Frontify Futures",
-    desc: "Explore the biggest ideas in branding",
+    title: "Strata Futures",
+    desc: "Explore what is next in field robotics",
   },
   {
-    title: "Kitchen",
+    title: "Lab",
     badge: "New",
-    desc: "Discover new ideas and technologies",
+    desc: "Discover new tools and test harnesses",
   },
 ];
 
@@ -208,11 +208,11 @@ export function Navbar() {
                 setActiveMenu(null);
               }}
               className="flex shrink-0 items-center justify-center p-1 mr-1 lg:mr-3 rounded-lg hover:opacity-80 transition-opacity"
-              aria-label="Frontify Home"
+              aria-label="Strata Home"
             >
               <img
-                src="/assets/logos/frontify-mark.svg"
-                alt="Frontify"
+                src="/assets/logos/strata-mark.svg"
+                alt="Strata"
                 className="h-6 w-6 shrink-0"
               />
             </a>
@@ -371,11 +371,11 @@ export function Navbar() {
                           Platform
                         </p>
                         <h3 className="font-serif text-[32px] leading-[1.1] text-[#111110] mb-3">
-                          Explore Frontify
+                          Explore Strata
                         </h3>
                         <p className="text-[13px] leading-[1.55] text-[#464643]">
-                          Everything you need to produce on-brand content — in
-                          one intelligent platform.
+                          Everything you need to run compliant fleets — in one
+                          central robotics platform.
                         </p>
                       </div>
                       <div className="pt-6">
@@ -423,17 +423,17 @@ export function Navbar() {
                       >
                         <div className="overflow-hidden rounded-lg aspect-[16/10] bg-[#1c1c1a]">
                           <img
-                            src="/assets/nav/platform-featured.png"
-                            alt="Frontify MCP"
+                            src="/assets/nav/platform-featured.jpg"
+                            alt="Strata MCP"
                             className="h-full w-full object-cover"
                           />
                         </div>
                         <div className="mt-3 text-[14px] font-medium">
-                          Frontify MCP
+                          Strata MCP
                         </div>
                         <p className="mt-1 text-[12px] text-[#a4a49e] line-clamp-2">
-                          Frontify is your brand intelligence layer: structured
-                          guidelines and assets that keep AI outputs on-brand.
+                          Strata is your fleet intelligence layer: structured
+                          runbooks and logs that keep robot actions safe.
                         </p>
                       </a>
                     </div>
@@ -456,7 +456,7 @@ export function Navbar() {
                             Success stories
                           </h3>
                           <p className="text-[13px] text-[#464643] mt-1">
-                            Dive into real customer experiences.
+                            Dive into real deployment results.
                           </p>
                         </a>
                         <a
@@ -465,10 +465,10 @@ export function Navbar() {
                           className="block group"
                         >
                           <h3 className="font-serif text-[32px] leading-[1.1] text-[#777772] group-hover:text-[#111110] transition-colors">
-                            Built with Frontify
+                            Built with Strata
                           </h3>
                           <p className="text-[13px] text-[#676763] mt-1">
-                            Explore how leading brands use Frontify.
+                            Explore how leading fleets use Strata.
                           </p>
                         </a>
                       </div>
@@ -476,8 +476,8 @@ export function Navbar() {
 
                     <div className="overflow-hidden rounded-xl bg-[#111110] max-h-[340px]">
                       <img
-                        src="/assets/nav/customers-featured.png"
-                        alt="Everpure customer story"
+                        src="/assets/nav/customers-featured.jpg"
+                        alt="Strata customer showcase"
                         className="h-full w-full object-cover"
                       />
                     </div>
@@ -492,11 +492,11 @@ export function Navbar() {
                           Partnerships
                         </p>
                         <h3 className="font-serif text-[32px] leading-[1.1] text-[#111110] mb-3">
-                          Grow your agency
+                          Grow your practice
                         </h3>
                         <p className="text-[13px] leading-[1.55] text-[#464643]">
                           Our partnership program includes sales commissions,
-                          expert support, and everything you need to scale.
+                          field support, and everything you need to scale.
                         </p>
                       </div>
                       <div className="flex items-center gap-2.5 pt-6">
@@ -549,17 +549,17 @@ export function Navbar() {
                       >
                         <div className="overflow-hidden rounded-lg aspect-[16/10] bg-[#1c1c1a]">
                           <img
-                            src="/assets/nav/partnerships-featured.png"
-                            alt="Peter Schmidt Group"
+                            src="/assets/nav/partnerships-featured.jpg"
+                            alt="Global robotics integrator partnership"
                             className="h-full w-full object-cover"
                           />
                         </div>
                         <div className="mt-3 text-[13px] font-medium truncate">
-                          How to streamline the global brand manageme...
+                          How to coordinate global fleet rollouts...
                         </div>
                         <p className="mt-1 text-[12px] text-[#a4a49e] line-clamp-3 leading-[1.45]">
-                          Brands must move faster, across more markets, and
-                          coordinate more stakeholders than ever before—and the
+                          Teams must deploy faster, across more sites, and
+                          coordinate more hardware than ever before—and the
                           right infrastructure is your...
                         </p>
                       </a>
@@ -577,8 +577,8 @@ export function Navbar() {
                         Knowledge center
                       </h3>
                       <p className="text-[13px] leading-[1.55] text-[#464643]">
-                        Tips, guides, and ideas to help you get more from
-                        Frontify and your brand.
+                        Tips, guides, and field notes to help you get more from
+                        Strata and your fleet.
                       </p>
                     </div>
 
@@ -640,7 +640,7 @@ export function Navbar() {
                       >
                         <div className="overflow-hidden rounded-lg aspect-[16/10] bg-[#e6e6e0]">
                           <img
-                            src="/assets/nav/resources-featured.webp"
+                            src="/assets/nav/resources-featured.jpg"
                             alt="Looking back at 2026"
                             className="h-full w-full object-cover"
                           />
@@ -649,9 +649,9 @@ export function Navbar() {
                           Looking back at 2026
                         </div>
                         <p className="mt-1 text-[12px] text-[#a4a49e] line-clamp-3 leading-[1.45]">
-                          Sofia Ryan, Frontify&apos;s chief product officer,
+                          Sofia Ryan, Strata&apos;s chief product officer,
                           shares the thinking behind our product work and why we
-                          make brand guidance part of everyday work for...
+                          make fleet guidance part of everyday work for...
                         </p>
                       </a>
                     </div>

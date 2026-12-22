@@ -18,45 +18,45 @@ const ENGINE_CARDS: EngineCard[] = [
     id: 1,
     frontSrc: "/assets/gallery/frame-630-a.jpg",
     backSrc: "/assets/media/drop.jpg",
-    alt: "Blue sky portrait",
+    alt: "Wet dock approach",
     isDropCard: true,
   },
   {
     id: 2,
     frontSrc: "/assets/gallery/frame-721-a.jpg",
     backSrc: "/assets/gallery/frame-721-b.jpg",
-    alt: "Portrait in warm sunlight",
+    alt: "Night curb lidar run",
   },
   {
     id: 3,
     frontSrc: "/assets/gallery/frame-692-a.jpg",
     backSrc: "/assets/gallery/hero-b.jpg",
-    alt: "Smiling outdoor portrait",
+    alt: "Warehouse aisle pick",
   },
   {
     id: 4,
     frontSrc: "/assets/gallery/hero-a.jpg",
     backSrc: "/assets/gallery/frame-630-b.jpg",
-    alt: "Studio botanical portrait",
+    alt: "Arm calibration check",
   },
   {
     id: 5,
     frontSrc: "/assets/gallery/hero-c.avif",
     backSrc: "/assets/gallery/frame-692-b.jpg",
-    alt: "Coastal portrait",
+    alt: "Yard perimeter sweep",
   },
   {
     id: 6,
     frontSrc: "/assets/gallery/frame-284-a.jpg",
     backSrc: "/assets/gallery/frame-284-b.jpg",
-    alt: "Floral portrait",
+    alt: "Gripper slip recovery",
   },
 ];
 
 const FILTER_DROPDOWNS = [
-  { label: "Category", options: ["Campaign", "Event", "Product"] },
-  { label: "Type", options: ["Image", "Video", "Design"] },
-  { label: "Industry", options: ["Tech", "Health", "Retail"] },
+  { label: "Mission", options: ["Pick", "Transit", "Dock"] },
+  { label: "Sensor", options: ["Lidar", "Stereo", "IMU"] },
+  { label: "Site", options: ["Bay 1", "Yard", "Cell"] },
 ];
 
 export function AskFetchEngineSection() {
@@ -71,11 +71,11 @@ export function AskFetchEngineSection() {
         {/* Intro Heading (Scrolls up out of view before #enginePin locks) */}
         <div className="text-center max-w-[820px] mb-12 md:mb-14">
           <h2 className="font-serif text-[32px] sm:text-[46px] md:text-[56px] lg:text-[62px] font-normal leading-[1.06] tracking-[-0.02em] text-[#111110] md:whitespace-nowrap">
-            Ask for it. Let AI fetch it.
+            Ask for it. Let AI pull it.
           </h2>
           <p className="mt-4 text-[14px] md:text-[16px] leading-[1.55] text-[#242422]">
-            Search by keyword or just ask in plain language. The right asset
-            surfaces in seconds, for you or any connected AI agent.
+            Search by tag or just ask in plain language. The right run surfaces
+            in seconds, for engineers or any connected robot.
           </p>
           <div className="mt-7">
             <a
@@ -99,8 +99,8 @@ export function AskFetchEngineSection() {
                 type="text"
                 readOnly
                 value=""
-                placeholder="Search assets"
-                aria-label="Search assets"
+                placeholder="Search runs"
+                aria-label="Search runs"
                 className="engine-search-input w-full bg-transparent text-[14px] text-[#111110] placeholder:text-[#777772] focus:outline-none"
               />
               <a
@@ -133,11 +133,11 @@ export function AskFetchEngineSection() {
                 <div className="text-[11px] text-[#777772]">Suggestions</div>
                 <div className="flex items-center gap-2 text-[13px] font-medium text-[#111110]">
                   <LuTag className="h-3.5 w-3.5 text-[#5c5c58]" />
-                  <span>relaxed</span>
+                  <span>rainy dock</span>
                 </div>
                 <div className="flex items-center gap-2 text-[13px] font-medium text-[#111110]">
                   <LuTag className="h-3.5 w-3.5 text-[#5c5c58]" />
-                  <span>portrait</span>
+                  <span>grasp fail</span>
                 </div>
               </div>
             </div>
@@ -186,7 +186,7 @@ export function AskFetchEngineSection() {
           <div className="mt-12 md:mt-14 w-full">
             <div className="mb-3 flex items-center justify-between text-[12.5px] text-[#5c5c58]">
               <div className="flex items-center gap-2">
-                <span className="font-medium text-[#111110]">Assets</span>
+                <span className="font-medium text-[#111110]">Runs</span>
                 <span className="rounded-full bg-[#e3e3dd] px-2 py-0.5 text-[11px] text-[#5c5c58]">
                   1046
                 </span>

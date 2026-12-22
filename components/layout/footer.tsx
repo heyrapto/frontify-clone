@@ -5,15 +5,15 @@ import { HiArrowRight } from "react-icons/hi2";
 
 const PLATFORM_COL = [
   "Overview",
-  "Built with Frontify",
-  "AI at Frontify",
-  "Frontify MCP",
-  "Guidelines",
-  "Digital asset management",
-  "Templates",
+  "Built with Strata",
+  "AI at Strata",
+  "Strata MCP",
+  "Runbooks",
+  "Fleet asset management",
+  "Profiles",
   "Integrations",
   "Analytics",
-  "Desktop and mobile",
+  "Edge and cloud",
   "Security",
   "Pricing",
 ];
@@ -22,7 +22,7 @@ const RESOURCES_COL = [
   "Blog",
   "Guides",
   "Webinars and events",
-  "Kitchen",
+  "Lab",
   "Success stories",
   "Paradigms",
   "Product news",
@@ -31,12 +31,12 @@ const RESOURCES_COL = [
 ];
 
 const PARTNERSHIPS_COL = [
-  "Frontify for agencies",
+  "Strata for integrators",
   "Become a partner",
   "Partner directory",
 ];
 
-const FRONTIFY_COL = [
+const STRATA_COL = [
   "About us",
   "Careers",
   "Legal & Privacy",
@@ -73,10 +73,11 @@ export function Footer() {
           {/* Left: Newsletter + Certificates */}
           <div className="flex flex-col justify-between gap-14">
             <div>
-              <h2 className="font-sans text-[34px] md:text-[44px] font-normal leading-[1.08] tracking-[-0.025em] text-[#f0f0eb] max-w-[440px]">
-                Brand news,
-                <br />
-                straight to your inbox
+              <h2 className="font-sans text-[28px] sm:text-[36px] md:text-[40px] font-normal leading-[1.1] tracking-[-0.025em] text-[#f0f0eb]">
+                <span className="block">Field notes,</span>
+                <span className="block sm:whitespace-nowrap">
+                  straight to your inbox
+                </span>
               </h2>
 
               <form onSubmit={handleSubmit} className="mt-7 max-w-[390px]">
@@ -186,10 +187,10 @@ export function Footer() {
 
             <div>
               <h3 className="text-[12px] text-[#777772] mb-3.5 font-normal">
-                Frontify
+                Strata
               </h3>
               <ul className="space-y-2.5">
-                {FRONTIFY_COL.map((item) => (
+                {STRATA_COL.map((item) => (
                   <li key={item}>
                     <a
                       href="#footer"
@@ -204,38 +205,44 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Giant Full-Width Wordmark */}
-        <div className="mt-16 md:mt-20 mb-10">
-          <img
-            src="/assets/logos/frontify-lockup.svg"
-            alt="Frontify"
-            className="w-full h-auto select-none"
-          />
+        {/* Giant Centered Full-Width Wordmark */}
+        <div className="mt-16 md:mt-20 mb-10 flex w-full items-center justify-center gap-[clamp(0.9rem,2.6vw,2.6rem)] select-none text-[#f0f0eb]">
+          <svg
+            viewBox="0 0 28 28"
+            fill="none"
+            aria-hidden="true"
+            className="h-[clamp(3.25rem,11.5vw,9.5rem)] w-auto shrink-0"
+          >
+            <path d="M5 6.5L19.5 3.5L23 7.5L8.5 10.5L5 6.5Z" fill="currentColor" />
+            <path
+              d="M5 14L19.5 11L23 15L8.5 18L5 14Z"
+              fill="currentColor"
+              fillOpacity="0.72"
+            />
+            <path d="M5 21.5L19.5 18.5L23 22.5L8.5 25.5L5 21.5Z" fill="currentColor" />
+          </svg>
+          <span className="font-serif text-[clamp(4.5rem,15.5vw,13rem)] font-normal leading-[0.88] tracking-[-0.03em] text-[#f0f0eb]">
+            Strata
+          </span>
         </div>
 
         {/* Bottom Legal & Social Bar */}
         <div className="border-t border-white/15 pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12px]">
           <div className="flex items-center gap-5 text-[#f0f0eb]">
             <a
-              href="https://www.linkedin.com/company/frontify"
-              target="_blank"
-              rel="noreferrer"
+              href="#footer"
               className="hover:underline underline-offset-4"
             >
               LinkedIn
             </a>
             <a
-              href="https://www.instagram.com/frontify/"
-              target="_blank"
-              rel="noreferrer"
+              href="#footer"
               className="hover:underline underline-offset-4"
             >
               Instagram
             </a>
             <a
-              href="https://www.youtube.com/@FrontifyVids"
-              target="_blank"
-              rel="noreferrer"
+              href="#footer"
               className="hover:underline underline-offset-4"
             >
               YouTube
@@ -260,7 +267,7 @@ export function Footer() {
             ))}
           </div>
 
-          <div className="text-[#777772]">© 2027 Frontify AG</div>
+          <div className="text-[#777772]">© 2027 Strata AG</div>
         </div>
       </div>
     </footer>

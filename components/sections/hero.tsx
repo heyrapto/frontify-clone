@@ -15,7 +15,7 @@ export function HeroSection() {
       <div className="hero-full-backdrop pointer-events-none absolute inset-0 overflow-hidden">
         <img
           src="/assets/hero/hero.avif"
-          alt="Brand intelligence portrait"
+          alt="Robotics field operation"
           className="hero-bg-img h-full w-full object-cover object-center will-change-transform"
         />
         <div
@@ -27,12 +27,12 @@ export function HeroSection() {
       {/* Hero Copy & CTAs */}
       <div className="relative z-40 mx-auto flex w-full max-w-[1120px] flex-col items-center text-center mb-[36vh] md:mb-[40vh] pointer-events-none">
         <h1 className="font-serif text-[42px] sm:text-[58px] md:text-[74px] font-normal leading-[1.03] tracking-[-0.02em] text-[#f8f8f5] drop-shadow-sm md:whitespace-nowrap">
-          Brand intelligence for the AI era
+          Robot intelligence for the field
         </h1>
 
         <p className="mt-4 md:mt-5 max-w-[680px] text-[15px] md:text-[17px] leading-[1.5] text-[#f0f0eb]/95">
-          Where your guidelines, assets, and brand knowledge live. Structured
-          for humans, readable by AI.
+          Where your runbooks, logs, and robot knowledge live. Built for
+          engineers, readable by fleets.
         </p>
 
         <div className="pointer-events-auto mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -141,15 +141,15 @@ export function HeroSection() {
           id="hero-clip-handle"
           className="pointer-events-auto absolute rounded-[10px] border border-dotted border-white/95 cursor-grab active:cursor-grabbing touch-none select-none"
           style={{ zIndex: 5 }}
-          title="Drag to highlight another area"
+          title="Drag to inspect another region"
         >
           <div className="hero-frame-pills pointer-events-none absolute bottom-3.5 right-3.5 flex items-center gap-2">
             <span className="inline-flex items-center rounded-full bg-[#f4f4ef] px-3.5 py-1.5 text-[12px] text-[#111110] shadow-sm">
-              PNG
+              ROS
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f4f4ef] px-3.5 py-1.5 text-[12px] text-[#111110] shadow-sm">
               <LuTag className="h-3.5 w-3.5 text-[#464643]" />
-              <span>Magic hour</span>
+              <span>Night test</span>
             </span>
             <span
               className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#b60ae3] text-white shadow-sm"

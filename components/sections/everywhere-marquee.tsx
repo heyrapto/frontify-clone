@@ -4,15 +4,15 @@ import React from "react";
 import Marquee from "react-fast-marquee";
 import { LuPlus } from "react-icons/lu";
 
-const FORMAT_TILES = ["AI", "DOCX", "SVG", "JPEG", "PNG", "GIF", "MP4", "PDF"];
+const FORMAT_TILES = ["ROS2", "URDF", "STEP", "MCAP", "ONNX", "PCD", "YAML", "USD"];
 
 const KIT_TILES = [
-  "Design System",
-  "Social media kit",
-  "Case study library",
-  "Onboarding hub",
-  "Brand Guideline",
-  "Campaign Toolkit",
+  "Motion Stack",
+  "Field safety kit",
+  "Incident logbook",
+  "Fleet rollout",
+  "Hardware Specs",
+  "Cell Calibration",
 ];
 
 const INTEGRATION_LOGOS = [
@@ -35,11 +35,11 @@ export function EverywhereMarqueeSection() {
     >
       <div className="mx-auto max-w-[960px] px-5 text-center mb-14 md:mb-16">
         <h2 className="font-serif text-[32px] sm:text-[46px] md:text-[56px] lg:text-[62px] font-normal leading-[1.06] tracking-[-0.02em] text-[#111110] md:whitespace-nowrap">
-          Everywhere work happens
+          Everywhere robots work
         </h2>
         <p className="mt-4 text-[14px] md:text-[16px] leading-[1.55] text-[#242422]">
-          One source of truth, connected to everything: your CMS, design tools,
-          and every AI agent via MCP and API.
+          One source of truth, wired into everything: your CAD, sim tools, and
+          every onboard agent via MCP and API.
         </p>
         <div className="mt-7">
           <a

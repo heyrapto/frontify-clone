@@ -14,32 +14,32 @@ interface CustomerStory {
 
 const CUSTOMER_STORIES: CustomerStory[] = [
   {
-    name: "Matt Boston",
-    role: "Creative Director at Everpure",
-    poster: "/assets/stories/everpure-poster.png",
-    logo: "/assets/stories/everpure-logo.svg",
-    logoWidth: "h-4",
+    name: "Marcus Vance",
+    role: "VP of Autonomy at Kinetik",
+    poster: "/assets/stories/story-1.jpg",
+    logo: "/assets/stories/kinetik-logo.svg",
+    logoWidth: "h-4.5",
   },
   {
-    name: "Andre Le Masurier",
-    role: "Global Head of Brand and Creative at Skyscanner",
-    poster: "/assets/stories/skyscanner-poster.png",
-    logo: "/assets/stories/skyscanner-logo.svg",
-    logoWidth: "h-4",
+    name: "Astrid Lindholm",
+    role: "Global Head of Fleet and Ops at Nordic",
+    poster: "/assets/stories/story-2.jpg",
+    logo: "/assets/stories/nordic-logo.svg",
+    logoWidth: "h-5",
   },
   {
-    name: "Steve Spencer",
-    role: "Head of Global Brand at DAZN",
-    poster: "/assets/stories/dazn-poster.webp",
-    logo: "/assets/stories/dazn-logo.svg",
-    logoWidth: "h-9",
+    name: "Elena Rostova",
+    role: "Head of Field Robotics at Velo",
+    poster: "/assets/stories/story-3.jpg",
+    logo: "/assets/stories/velo-logo.svg",
+    logoWidth: "h-4.5",
   },
   {
-    name: "Rishaad Sacoor",
-    role: "Senior Manager Brand Strategy at Kia",
-    poster: "/assets/stories/kia-poster.jpg",
-    logo: "/assets/stories/kia-logo.svg",
-    logoWidth: "h-3.5",
+    name: "Julian Mercer",
+    role: "Lead Systems Architect at Solis",
+    poster: "/assets/stories/story-4.jpg",
+    logo: "/assets/stories/solis-logo.svg",
+    logoWidth: "h-4.5",
   },
 ];
 
@@ -52,7 +52,7 @@ export function CustomerStoriesSection() {
       <div className="mx-auto max-w-[1408px]">
         <div className="mx-auto max-w-[1040px] text-center">
           <h2 className="font-serif text-[32px] sm:text-[46px] md:text-[56px] lg:text-[62px] font-normal leading-[1.06] tracking-[-0.02em] text-[#111110] lg:whitespace-nowrap">
-            Built for the world’s leading brands
+            Built for the world’s leading fleets
           </h2>
           <div className="mt-7">
             <a
