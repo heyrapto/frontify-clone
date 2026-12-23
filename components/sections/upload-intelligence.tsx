@@ -18,7 +18,7 @@ export interface MediaAssetItem {
 export const UPLOAD_MEDIA_ASSETS: MediaAssetItem[] = [
   {
     id: 1,
-    src: "/assets/media/media1-obi.jpg",
+    src: "/assets/hero/hero-peter-obi.jpg",
     rawName: "ndc-ticket-01",
     title: "Peter Obi (NDC)",
     ext: "MANIFESTO",
@@ -45,12 +45,12 @@ export const UPLOAD_MEDIA_ASSETS: MediaAssetItem[] = [
   },
   {
     id: 4,
-    src: "/assets/media/media4-kwankwaso.jpg",
-    rawName: "ndc-vp-kano-04",
-    title: "Rabiu Kwankwaso",
+    src: "/assets/media/media4-shettima.jpg",
+    rawName: "apc-vp-04",
+    title: "Kashim Shettima",
     ext: "RECORD",
     folder: "Joint Ticket",
-    tags: "kano, schools, agri ...",
+    tags: "borno, senate, vp ...",
   },
   {
     id: 5,
@@ -73,11 +73,11 @@ export const UPLOAD_MEDIA_ASSETS: MediaAssetItem[] = [
   {
     id: 7,
     src: "/assets/media/media7-lagos.jpg",
-    rawName: "lagos-lga-20",
-    title: "Lagos Poll Map",
-    ext: "CSV",
+    rawName: "inec-bvas-20",
+    title: "Polling Unit Cast",
+    ext: "IReV",
     folder: "774 LGAs",
-    tags: "wards, pvc, voters ...",
+    tags: "ballot, pvc, unit ...",
   },
   {
     id: 8,
@@ -152,7 +152,9 @@ export function UploadIntelligenceSection() {
                     <img
                       src={item.src}
                       alt={item.title}
-                      className="h-full w-full object-cover object-top"
+                      className={`h-full w-full object-cover ${
+                        idx === 0 ? "object-center" : "object-top"
+                      }`}
                     />
                   </div>
 

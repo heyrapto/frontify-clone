@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { HiArrowRight } from "react-icons/hi2";
+import { MdHowToVote } from "react-icons/md";
 import { LuLink2, LuTrash2 } from "react-icons/lu";
 
 function TemplateMediaLayers({
@@ -66,19 +67,39 @@ export function TemplatesVariablesSection() {
 
         {/* Pinned Interactive Drop + Cut-Reveal Stage */}
         <div className="design-context relative mt-14 md:mt-16 min-h-[540px] md:min-h-[600px] flex flex-col items-center justify-end pt-10">
-          {/* Phase 1: Civic Ballot File Icon + Dashed Upload Box */}
-          <div className="design-figma-item absolute top-0 left-1/2 -translate-x-1/2 z-20 w-[86px] md:w-[98px] will-change-transform">
+          {/* Phase 1: Nigeria Voter's Card (PVC) dropping into Ballot Box */}
+          <div className="design-figma-item absolute top-2 left-1/2 -translate-x-1/2 z-20 w-[138px] md:w-[158px] will-change-transform">
             <img
-              src="/assets/templates/civic-file.svg"
-              alt="Nigerian civic card file"
-              className="w-full h-auto drop-shadow-sm"
+              src="/assets/templates/pvc-card.svg"
+              alt="Nigerian Permanent Voter Card (PVC)"
+              className="w-full h-auto drop-shadow-md"
             />
           </div>
 
-          <div className="design-drop-zone pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 w-[88%] max-w-[680px] h-[340px] md:h-[385px] rounded-xl border border-dashed border-[#a4a49e] bg-[#e1e1db] flex items-center justify-center">
-            <span className="design-drop-label font-serif text-[26px] md:text-[32px] font-light text-[#111110]">
-              Load ward card
-            </span>
+          <div className="design-drop-zone pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 w-[88%] max-w-[680px] h-[340px] md:h-[385px] rounded-2xl border-2 border-[#008751]/35 bg-[#e6ebe5] shadow-[inset_0_2px_20px_rgba(0,135,81,0.06)] flex flex-col items-center justify-between pt-6 pb-12 overflow-hidden">
+            {/* Ballot Box Slot */}
+            <div className="flex flex-col items-center gap-2">
+              <div className="h-3.5 w-48 md:w-56 rounded-full bg-[#111110] ring-4 ring-[#008751]/20 shadow-inner" />
+              <span className="text-[10.5px] uppercase tracking-[0.14em] text-[#008751] font-medium">
+                Ballot Slot
+              </span>
+            </div>
+
+            <div className="design-drop-label flex flex-col items-center gap-3 text-center">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#008751] text-white shadow-sm">
+                <MdHowToVote className="h-6 w-6" />
+              </span>
+              <span className="font-serif text-[26px] md:text-[32px] font-light text-[#111110]">
+                Cast into ballot box
+              </span>
+            </div>
+
+            {/* Bottom Nigeria Green-White-Green Stripe */}
+            <div className="w-full max-w-[260px] h-1.5 rounded-full overflow-hidden flex opacity-80">
+              <span className="flex-1 bg-[#008751]" />
+              <span className="flex-1 bg-white" />
+              <span className="flex-1 bg-[#008751]" />
+            </div>
           </div>
 
           {/* Phase 2 & 3: Cut-Wipe Revealed Cards + Floating Civic Inspector */}

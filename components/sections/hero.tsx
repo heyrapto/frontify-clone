@@ -30,21 +30,20 @@ export function HeroSection() {
           Vote wisely for a better Nigeria
         </h1>
 
-        <p className="mt-4 md:mt-5 max-w-[680px] text-[15px] md:text-[17px] leading-[1.5] text-[#f0f0eb]/95">
-          Where candidate records, manifestos, and PVC guides live. Built for
-          Nigerians, clear on facts.
+        <p className="mt-4 md:mt-5 max-w-[920px] text-[15px] md:text-[17px] leading-[1.5] text-[#f0f0eb]/95 lg:whitespace-nowrap">
+          Where candidate records, manifestos, and PVC guides live. Built for Nigerians, clear on facts.
         </p>
 
         <div className="pointer-events-auto mt-7 flex flex-wrap items-center justify-center gap-3">
           <a
             href="#footer"
-            className="inline-flex items-center justify-center rounded-full bg-[#008751] px-6 py-3 text-[13px] font-normal text-[#f8f8f5] hover:bg-[#006b3f] transition-colors shadow-sm"
+            className="inline-flex items-center justify-center rounded-full bg-[#008751] px-6 py-3 text-[13px] font-normal text-[#f8f8f5] hover:bg-[#006b3f] transition-colors"
           >
             Check your PVC
           </a>
           <a
             href="#storiesSection"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/75 bg-black/20 backdrop-blur-xs px-6 py-3 text-[13px] font-normal text-[#f8f8f5] hover:bg-white/15 transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/75 bg-transparent backdrop-blur-xs px-6 py-3 text-[13px] font-normal text-[#f8f8f5] hover:bg-white/15 transition-colors"
           >
             <span>Meet candidates</span>
             <IoPlayOutline className="h-3.5 w-3.5" />
