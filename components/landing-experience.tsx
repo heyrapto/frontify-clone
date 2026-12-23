@@ -538,7 +538,7 @@ export function LandingExperience() {
             );
           }
 
-          const queryText = "Rainy loading dock grasp fail";
+          const queryText = "2027 power and economy plan";
           const typeState = { len: 0 };
 
           const engineTl = gsap.timeline({

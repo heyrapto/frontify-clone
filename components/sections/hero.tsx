@@ -2,7 +2,7 @@
 
 import React from "react";
 import { IoPlayOutline } from "react-icons/io5";
-import { HiSparkles } from "react-icons/hi2";
+import { MdHowToVote } from "react-icons/md";
 import { LuTag } from "react-icons/lu";
 
 export function HeroSection() {
@@ -14,39 +14,39 @@ export function HeroSection() {
       {/* Full-bleed Hero Background (stays visible on hero, gently zooms/clips as you scroll) */}
       <div className="hero-full-backdrop pointer-events-none absolute inset-0 overflow-hidden">
         <img
-          src="/assets/hero/hero.avif"
-          alt="Robotics field operation"
+          src="/assets/hero/hero-peter-obi.jpg"
+          alt="Peter Obi — Nigeria 2027 presidential election"
           className="hero-bg-img h-full w-full object-cover object-center will-change-transform"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/15 to-black/25"
+          className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/15"
           aria-hidden="true"
         />
       </div>
 
       {/* Hero Copy & CTAs */}
-      <div className="relative z-40 mx-auto flex w-full max-w-[1120px] flex-col items-center text-center mb-[36vh] md:mb-[40vh] pointer-events-none">
-        <h1 className="font-serif text-[42px] sm:text-[58px] md:text-[74px] font-normal leading-[1.03] tracking-[-0.02em] text-[#f8f8f5] drop-shadow-sm md:whitespace-nowrap">
-          Robot intelligence for the field
+      <div className="relative z-40 mx-auto flex w-full max-w-[1120px] flex-col items-center text-center mb-[44vh] md:mb-[48vh] pointer-events-none">
+        <h1 className="font-serif text-[40px] sm:text-[56px] md:text-[72px] font-normal leading-[1.03] tracking-[-0.02em] text-[#f8f8f5] drop-shadow-sm md:whitespace-nowrap">
+          Vote wisely for a better Nigeria
         </h1>
 
         <p className="mt-4 md:mt-5 max-w-[680px] text-[15px] md:text-[17px] leading-[1.5] text-[#f0f0eb]/95">
-          Where your runbooks, logs, and robot knowledge live. Built for
-          engineers, readable by fleets.
+          Where candidate records, manifestos, and PVC guides live. Built for
+          Nigerians, clear on facts.
         </p>
 
         <div className="pointer-events-auto mt-7 flex flex-wrap items-center justify-center gap-3">
           <a
             href="#footer"
-            className="inline-flex items-center justify-center rounded-full bg-[#111110] px-6 py-3 text-[13px] font-normal text-[#f0f0eb] hover:bg-[#242422] transition-colors"
+            className="inline-flex items-center justify-center rounded-full bg-[#008751] px-6 py-3 text-[13px] font-normal text-[#f8f8f5] hover:bg-[#006b3f] transition-colors shadow-sm"
           >
-            Book demo
+            Check your PVC
           </a>
           <a
-            href="#uploadSection"
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/75 bg-black/15 backdrop-blur-xs px-6 py-3 text-[13px] font-normal text-[#f8f8f5] hover:bg-white/15 transition-colors"
+            href="#storiesSection"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/75 bg-black/20 backdrop-blur-xs px-6 py-3 text-[13px] font-normal text-[#f8f8f5] hover:bg-white/15 transition-colors"
           >
-            <span>See how it works</span>
+            <span>Meet candidates</span>
             <IoPlayOutline className="h-3.5 w-3.5" />
           </a>
         </div>
@@ -69,7 +69,7 @@ export function HeroSection() {
           }
         >
           <img
-            src="/assets/media/media2-grass.avif"
+            src="/assets/media/media3-atiku.jpg"
             alt=""
             className="h-full w-full object-cover object-center"
           />
@@ -95,7 +95,7 @@ export function HeroSection() {
           }
         >
           <img
-            src="/assets/media/media1-leaf.avif"
+            src="/assets/media/media2-tinubu.jpg"
             alt=""
             className="h-full w-full object-cover object-center"
           />
@@ -121,7 +121,7 @@ export function HeroSection() {
           }
         >
           <img
-            src="/assets/hero/hero.avif"
+            src="/assets/hero/hero-peter-obi.jpg"
             alt=""
             className="h-full w-full object-cover object-center"
           />
@@ -136,26 +136,26 @@ export function HeroSection() {
           />
         </div>
 
-        {/* Draggable dotted frame + PNG / Magic hour / Sparkle pills */}
+        {/* Draggable dotted frame + PVC / Jan 16, 2027 / Ballot pills */}
         <div
           id="hero-clip-handle"
           className="pointer-events-auto absolute rounded-[10px] border border-dotted border-white/95 cursor-grab active:cursor-grabbing touch-none select-none"
           style={{ zIndex: 5 }}
-          title="Drag to inspect another region"
+          title="Drag to inspect another section"
         >
           <div className="hero-frame-pills pointer-events-none absolute bottom-3.5 right-3.5 flex items-center gap-2">
             <span className="inline-flex items-center rounded-full bg-[#f4f4ef] px-3.5 py-1.5 text-[12px] text-[#111110] shadow-sm">
-              ROS
+              PVC
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f4f4ef] px-3.5 py-1.5 text-[12px] text-[#111110] shadow-sm">
-              <LuTag className="h-3.5 w-3.5 text-[#464643]" />
-              <span>Night test</span>
+              <LuTag className="h-3.5 w-3.5 text-[#008751]" />
+              <span>Jan 16, 2027</span>
             </span>
             <span
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#b60ae3] text-white shadow-sm"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#008751] text-white shadow-sm"
               aria-hidden="true"
             >
-              <HiSparkles className="h-4 w-4" />
+              <MdHowToVote className="h-4 w-4" />
             </span>
           </div>
         </div>

@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { HiChevronRight, HiSparkles } from "react-icons/hi2";
+import { HiChevronRight } from "react-icons/hi2";
+import { MdHowToVote } from "react-icons/md";
 import { LuFolder, LuTag } from "react-icons/lu";
 
 export interface MediaAssetItem {
@@ -17,75 +18,75 @@ export interface MediaAssetItem {
 export const UPLOAD_MEDIA_ASSETS: MediaAssetItem[] = [
   {
     id: 1,
-    src: "/assets/hero/hero.avif",
-    rawName: "rosbag-0412",
-    title: "Pallet grasp run",
-    ext: "MCAP",
-    folder: "Pick & Place",
-    tags: "arm, gripper, bin ...",
+    src: "/assets/media/media1-obi.jpg",
+    rawName: "ndc-ticket-01",
+    title: "Peter Obi (NDC)",
+    ext: "MANIFESTO",
+    folder: "Presidential",
+    tags: "economy, power, edu ...",
   },
   {
     id: 2,
-    src: "/assets/media/media1-leaf.avif",
-    rawName: "lidar-run-42",
-    title: "Wet dock approach",
-    ext: "PCD",
-    folder: "Outdoor",
-    tags: "rain, lidar, curb ...",
+    src: "/assets/media/media2-tinubu.jpg",
+    rawName: "apc-ticket-02",
+    title: "Bola Tinubu (APC)",
+    ext: "MANIFESTO",
+    folder: "Presidential",
+    tags: "fiscal, infra, sec ...",
   },
   {
     id: 3,
-    src: "/assets/media/media2-grass.avif",
-    rawName: "field-4234-5",
-    title: "Hill climb test",
-    ext: "BAG",
-    folder: "Field Ops",
-    tags: "rover, slope, mud ...",
+    src: "/assets/media/media3-atiku.jpg",
+    rawName: "adc-ticket-03",
+    title: "Atiku Abubakar",
+    ext: "MANIFESTO",
+    folder: "Presidential",
+    tags: "unity, trade, fed ...",
   },
   {
     id: 4,
-    src: "/assets/media/media3-rose.avif",
-    rawName: "cad-rev-6534",
-    title: "Wrist joint CAD",
-    ext: "STEP",
-    folder: "Actuators",
-    tags: "torque, joint, wr ...",
+    src: "/assets/media/media4-kwankwaso.jpg",
+    rawName: "ndc-vp-kano-04",
+    title: "Rabiu Kwankwaso",
+    ext: "RECORD",
+    folder: "Joint Ticket",
+    tags: "kano, schools, agri ...",
   },
   {
     id: 5,
-    src: "/assets/media/media5-desert.avif",
-    rawName: "sim-65421",
-    title: "Desert glare run",
-    ext: "USD",
-    folder: "Terrain",
-    tags: "dust, glare, sand ...",
+    src: "/assets/media/media5-sowore.jpg",
+    rawName: "aac-ticket-05",
+    title: "Omoyele Sowore",
+    ext: "MANIFESTO",
+    folder: "Presidential",
+    tags: "reform, civic, wag ...",
   },
   {
     id: 6,
-    src: "/assets/media/media6-lily.avif",
-    rawName: "cam-4298959",
-    title: "Stereo depth map",
-    ext: "PNG",
-    folder: "Vision",
-    tags: "depth, stereo, ma ...",
+    src: "/assets/media/media6-nass.jpg",
+    rawName: "electoral-act",
+    title: "National Assembly",
+    ext: "PDF",
+    folder: "Electoral Law",
+    tags: "bvas, irev, sec 60 ...",
   },
   {
     id: 7,
-    src: "/assets/media/media7-hills.avif",
-    rawName: "jun-yard-04",
-    title: "Yard perimeter",
-    ext: "MCAP",
-    folder: "Outdoor",
-    tags: "grass, patrol, fe ...",
+    src: "/assets/media/media7-lagos.jpg",
+    rawName: "lagos-lga-20",
+    title: "Lagos Poll Map",
+    ext: "CSV",
+    folder: "774 LGAs",
+    tags: "wards, pvc, voters ...",
   },
   {
     id: 8,
-    src: "/assets/media/media8-future.avif",
-    rawName: "spec-rev-04",
-    title: "Cell safety spec",
-    ext: "PDF",
-    folder: "Manuals",
-    tags: "wiring, safety, p ...",
+    src: "/assets/media/media8-abuja.jpg",
+    rawName: "fct-abuja-08",
+    title: "Abuja FCT Guide",
+    ext: "GUIDE",
+    folder: "25% Rule",
+    tags: "fct, turnout, poll ...",
   },
 ];
 
@@ -99,11 +100,11 @@ export function UploadIntelligenceSection() {
         {/* Single-line Desktop Heading */}
         <div className="upload-intro text-center max-w-[960px]">
           <h2 className="font-serif text-[32px] sm:text-[46px] md:text-[56px] lg:text-[62px] font-normal leading-[1.06] tracking-[-0.02em] text-[#111110] md:whitespace-nowrap">
-            Upload runs, unlock fleet memory
+            Compare records, verify every claim
           </h2>
           <p className="mt-4 text-[14px] md:text-[16px] leading-[1.55] text-[#242422]">
-            Every capture is tagged, labeled, and structured automatically — a
-            knowledge base teams and robots can actually use.
+            Every manifesto, debate clip, and past record is indexed cleanly — a
+            civic hub voters and observers can actually use.
           </p>
         </div>
 
@@ -118,13 +119,13 @@ export function UploadIntelligenceSection() {
               <img
                 src="/assets/logos/strata-mark.svg"
                 alt=""
-                className="h-5 w-5 opacity-45"
+                className="h-5 w-5 opacity-75"
               />
-              <span className="ml-1">Nobrand</span>
+              <span className="ml-1">Nigeria</span>
               <HiChevronRight className="h-3.5 w-3.5 text-[#a4a49e]" />
-              <span>Telemetry</span>
+              <span>2027 Polls</span>
               <HiChevronRight className="h-3.5 w-3.5 text-[#a4a49e]" />
-              <span>Runs</span>
+              <span>Ballot</span>
             </div>
 
             {/* Center drop target marker for floating card stack (160x130 matches initial fan card) */}
@@ -133,9 +134,9 @@ export function UploadIntelligenceSection() {
               className="pointer-events-none absolute left-1/2 top-[43%] -translate-x-1/2 -translate-y-1/2 w-[160px] h-[130px]"
             />
 
-            {/* "Upload files" prompt inside dropzone (fades out as cards fan out) */}
+            {/* "Inspect files" prompt inside dropzone (fades out as cards fan out) */}
             <div className="upload-files-title pointer-events-none absolute left-1/2 top-[67%] -translate-x-1/2 -translate-y-1/2 font-serif text-[24px] md:text-[28px] font-light text-[#111110]">
-              Upload logs
+              Inspect files
             </div>
 
             {/* Compact 4x2 Media Grid */}
@@ -151,7 +152,7 @@ export function UploadIntelligenceSection() {
                     <img
                       src={item.src}
                       alt={item.title}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover object-top"
                     />
                   </div>
 
@@ -165,13 +166,13 @@ export function UploadIntelligenceSection() {
 
                       {/* Step 2: Folder */}
                       <div className="upload-label-step h-9 flex items-center gap-1.5 text-[11.5px] text-[#242422]">
-                        <LuFolder className="h-3.5 w-3.5 shrink-0 text-[#464643]" />
+                        <LuFolder className="h-3.5 w-3.5 shrink-0 text-[#008751]" />
                         <span className="truncate">{item.folder}</span>
                       </div>
 
-                      {/* Step 3: AI Tags */}
+                      {/* Step 3: Civic Tags */}
                       <div className="upload-label-step h-9 flex items-center gap-1.5 text-[11px] text-[#242422]">
-                        <LuTag className="h-3.5 w-3.5 shrink-0 text-[#464643]" />
+                        <LuTag className="h-3.5 w-3.5 shrink-0 text-[#008751]" />
                         <span className="truncate">{item.tags}</span>
                       </div>
 
@@ -191,16 +192,16 @@ export function UploadIntelligenceSection() {
             </div>
           </div>
 
-          {/* Bottom Metadata Status Bar */}
+          {/* Bottom Verification Status Bar */}
           <div className="upload-status-bar mt-4 flex items-center justify-center gap-2.5 opacity-0">
-            <HiSparkles className="h-5 w-5 text-[#111110]" />
+            <MdHowToVote className="h-5 w-5 text-[#008751]" />
             <div className="relative h-9 flex items-center font-serif text-[26px] md:text-[32px] leading-none tracking-[-0.015em]">
               <span className="status-generating flex items-center gap-2">
-                <span className="text-[#111110]">Metadata</span>
-                <span className="metadata-shimmer">generating ...</span>
+                <span className="text-[#111110]">Records</span>
+                <span className="metadata-shimmer">verifying ...</span>
               </span>
               <span className="status-generated absolute left-0 top-1/2 -translate-y-1/2 whitespace-nowrap text-[#111110] opacity-0">
-                Metadata generated.
+                Records verified.
               </span>
             </div>
           </div>

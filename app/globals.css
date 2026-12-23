@@ -9,9 +9,9 @@
   --ink-muted: #5c5c58;
   --ink-subtle: #777772;
   --border-subtle: #d7d7d0;
-  --purple-ai: #b60ae3;
-  --nobrand-orange: #e7461e;
-  --nobrand-teal: #112a2b;
+  --purple-ai: #008751;
+  --nobrand-orange: #008751;
+  --nobrand-teal: #063b24;
 }
 
 @theme inline {
@@ -38,16 +38,16 @@ body {
   will-change: transform;
 }
 
-/* Shimmer effect for "Metadata generating ..." */
+/* Shimmer effect for "Records verifying ..." */
 .metadata-shimmer {
   color: transparent;
   background: linear-gradient(
     90deg,
-    #8d5bb8 0%,
-    #b60ae3 35%,
-    #e5b3f4 50%,
-    #b60ae3 65%,
-    #8d5bb8 100%
+    #006b3f 0%,
+    #008751 35%,
+    #4ade80 50%,
+    #008751 65%,
+    #006b3f 100%
   );
   background-size: 200% 100%;
   -webkit-background-clip: text;

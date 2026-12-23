@@ -4,20 +4,20 @@ import React from "react";
 import Marquee from "react-fast-marquee";
 
 const PARTNER_LOGOS = [
-  { name: "FC Bayern München", src: "/assets/logos/bayern-munchen.svg", height: "h-12 md:h-14" },
-  { name: "Uber", src: "/assets/logos/uber.svg", height: "h-8 md:h-9" },
-  { name: "Lufthansa", src: "/assets/logos/lufthansa.svg", height: "h-6 md:h-7" },
-  { name: "Microsoft", src: "/assets/logos/microsoft.svg", height: "h-7 md:h-8" },
-  { name: "Kia", src: "/assets/logos/kia.svg", height: "h-5 md:h-6" },
-  { name: "OpenAI", src: "/assets/logos/openai.svg", height: "h-7 md:h-8" },
-  { name: "Budweiser", src: "/assets/logos/budweiser.svg", height: "h-8 md:h-9" },
-  { name: "Telefónica", src: "/assets/logos/telefonica.svg", height: "h-7 md:h-8" },
+  { name: "INEC Nigeria", src: "/assets/logos/ng-inec.svg", height: "h-7 md:h-8" },
+  { name: "Channels TV", src: "/assets/logos/ng-channels.svg", height: "h-7 md:h-8" },
+  { name: "Arise News", src: "/assets/logos/ng-arise.svg", height: "h-7 md:h-8" },
+  { name: "Premium Times", src: "/assets/logos/ng-premium-times.svg", height: "h-7 md:h-8" },
+  { name: "The Punch", src: "/assets/logos/ng-punch.svg", height: "h-7 md:h-8" },
+  { name: "Yiaga Africa", src: "/assets/logos/ng-yiaga.svg", height: "h-7 md:h-8" },
+  { name: "BudgIT Nigeria", src: "/assets/logos/ng-budgit.svg", height: "h-7 md:h-8" },
+  { name: "National Orientation Agency", src: "/assets/logos/ng-noa.svg", height: "h-7 md:h-8" },
 ];
 
 export function PartnerMarquee() {
   return (
     <section
-      aria-label="Trusted by leading fleets"
+      aria-label="Nigerian civic institutions and newsrooms"
       className="relative z-10 w-full bg-[#f0f0eb] py-16 md:py-24"
     >
       <Marquee

@@ -4,47 +4,46 @@ import React from "react";
 import Marquee from "react-fast-marquee";
 import { LuPlus } from "react-icons/lu";
 import {
-  SiAutodesk,
-  SiBlender,
-  SiDocker,
-  SiKubernetes,
-  SiNvidia,
-  SiPytorch,
-  SiPython,
-  SiRos,
+  MdHowToVote,
+  MdLocationOn,
+  MdOutlineVerifiedUser,
+} from "react-icons/md";
+import {
+  SiGoogle,
+  SiWhatsapp,
+  SiX,
+  SiYoutube,
 } from "react-icons/si";
+import { HiOutlineDocumentCheck, HiOutlineNewspaper, HiOutlineTv } from "react-icons/hi2";
 
-const FORMAT_TILES = ["ROS2", "URDF", "STEP", "MCAP", "ONNX", "PCD", "YAML", "USD"];
+const FORMAT_TILES = ["PVC", "BVAS", "IReV", "EC8A", "PDF", "CSV", "JSON", "ACT"];
 
 const KIT_TILES = [
-  "Motion Stack",
-  "Field safety kit",
-  "Incident logbook",
-  "Fleet rollout",
-  "Hardware Specs",
-  "Cell Calibration",
+  "Polling Unit Finder",
+  "PVC Status Check",
+  "Candidate Manifestos",
+  "Electoral Act 2022",
+  "Ward & LGA Map",
+  "Election Day Guide",
 ];
 
-type IntegrationTool =
-  | { name: string; kind: "img"; src: string }
-  | {
-      name: string;
-      kind: "icon";
-      Icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
-      color: string;
-    };
+type CivicChannel = {
+  name: string;
+  Icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>;
+  color: string;
+};
 
-const INTEGRATION_TOOLS: IntegrationTool[] = [
-  { name: "ROS", kind: "icon", Icon: SiRos, color: "#22314E" },
-  { name: "NVIDIA Isaac", kind: "icon", Icon: SiNvidia, color: "#76B900" },
-  { name: "PyTorch", kind: "icon", Icon: SiPytorch, color: "#EE4C2C" },
-  { name: "Autodesk", kind: "icon", Icon: SiAutodesk, color: "#0696D7" },
-  { name: "Docker", kind: "icon", Icon: SiDocker, color: "#2496ED" },
-  { name: "Google", kind: "img", src: "/assets/integrations/google.png" },
-  { name: "Okta", kind: "img", src: "/assets/integrations/okta.png" },
-  { name: "Blender", kind: "icon", Icon: SiBlender, color: "#EA7600" },
-  { name: "Python", kind: "icon", Icon: SiPython, color: "#3776AB" },
-  { name: "Kubernetes", kind: "icon", Icon: SiKubernetes, color: "#326CE5" },
+const CIVIC_CHANNELS: CivicChannel[] = [
+  { name: "INEC Portal", Icon: MdHowToVote, color: "#008751" },
+  { name: "IReV Results", Icon: MdOutlineVerifiedUser, color: "#063b24" },
+  { name: "Polling Locator", Icon: MdLocationOn, color: "#008751" },
+  { name: "WhatsApp Alerts", Icon: SiWhatsapp, color: "#008751" },
+  { name: "Channels & Arise", Icon: HiOutlineTv, color: "#111110" },
+  { name: "X Civic Desk", Icon: SiX, color: "#111110" },
+  { name: "YouTube Debates", Icon: SiYoutube, color: "#063b24" },
+  { name: "Print Press", Icon: HiOutlineNewspaper, color: "#111110" },
+  { name: "EC8A Verify", Icon: HiOutlineDocumentCheck, color: "#008751" },
+  { name: "Google Civic", Icon: SiGoogle, color: "#063b24" },
 ];
 
 export function EverywhereMarqueeSection() {
@@ -55,25 +54,25 @@ export function EverywhereMarqueeSection() {
     >
       <div className="mx-auto max-w-[1040px] px-5 text-center mb-12 md:mb-14">
         <h2 className="font-serif text-[32px] sm:text-[46px] md:text-[56px] lg:text-[62px] font-normal leading-[1.06] tracking-[-0.02em] text-[#111110] md:whitespace-nowrap">
-          Everywhere robots work
+          Everywhere Nigerians vote
         </h2>
         <p className="mt-3.5 text-[13px] md:text-[14px] leading-[1.5] text-[#242422] lg:whitespace-nowrap">
-          One source of truth, wired into everything: your CAD, sim tools, and
-          every onboard agent via MCP and API.
+          One civic source of truth, wired into your polling unit, newsrooms,
+          and community channels across all 774 LGAs.
         </p>
         <div className="mt-6">
           <a
             href="#footer"
-            className="inline-flex items-center justify-center rounded-full bg-[#111110] px-5.5 py-2.5 text-[12.5px] font-normal text-[#f0f0eb] hover:bg-[#242422] transition-colors"
+            className="inline-flex items-center justify-center rounded-full bg-[#008751] px-5.5 py-2.5 text-[12.5px] font-normal text-[#f0f0eb] hover:bg-[#006b3f] transition-colors"
           >
-            Browse integrations
+            Browse voter tools
           </a>
         </div>
       </div>
 
       {/* 3 Marquee Rows */}
       <div className="space-y-3.5 md:space-y-4">
-        {/* Row 1: File Formats */}
+        {/* Row 1: Election Formats */}
         <Marquee
           speed={36}
           direction="left"
@@ -92,7 +91,7 @@ export function EverywhereMarqueeSection() {
           ))}
         </Marquee>
 
-        {/* Row 2: Robotics Kits */}
+        {/* Row 2: Voter Toolkits */}
         <Marquee
           speed={32}
           direction="right"
@@ -106,7 +105,7 @@ export function EverywhereMarqueeSection() {
               key={kit}
               className="mx-2 flex h-[102px] md:h-[114px] min-w-[192px] md:min-w-[214px] flex-col justify-between rounded-[6px] bg-[#e6e6e0] p-3.5 md:p-4"
             >
-              <span className="inline-flex h-6 w-6 md:h-7 md:w-7 items-center justify-center rounded-full bg-[#d4d4cd] text-[#111110]">
+              <span className="inline-flex h-6 w-6 md:h-7 md:w-7 items-center justify-center rounded-full bg-[#008751]/12 text-[#008751]">
                 <LuPlus className="h-3.5 w-3.5" />
               </span>
               <span className="text-[13px] md:text-[13.5px] text-[#111110]">
@@ -116,7 +115,7 @@ export function EverywhereMarqueeSection() {
           ))}
         </Marquee>
 
-        {/* Row 3: Tool Integrations */}
+        {/* Row 3: Nigerian Civic & Media Channels */}
         <Marquee
           speed={38}
           direction="left"
@@ -125,25 +124,17 @@ export function EverywhereMarqueeSection() {
           gradientColor="#f0f0eb"
           gradientWidth={40}
         >
-          {INTEGRATION_TOOLS.map((tool) => (
+          {CIVIC_CHANNELS.map((channel) => (
             <div
-              key={tool.name}
-              title={tool.name}
+              key={channel.name}
+              title={channel.name}
               className="mx-2 flex h-[104px] md:h-[116px] w-[104px] md:w-[116px] items-center justify-center rounded-[6px] bg-[#e6e6e0] p-6 md:p-7"
             >
-              {tool.kind === "img" ? (
-                <img
-                  src={tool.src}
-                  alt={tool.name}
-                  className="h-10 w-10 md:h-11 md:w-11 object-contain"
-                />
-              ) : (
-                <tool.Icon
-                  aria-label={tool.name}
-                  className="h-10 w-10 md:h-11 md:w-11"
-                  style={{ color: tool.color }}
-                />
-              )}
+              <channel.Icon
+                aria-label={channel.name}
+                className="h-10 w-10 md:h-11 md:w-11"
+                style={{ color: channel.color }}
+              />
             </div>
           ))}
         </Marquee>

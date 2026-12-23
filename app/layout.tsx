@@ -37,9 +37,9 @@ const verdana = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Strata — Robot intelligence for the field",
+  title: "NaijaVote — Vote wisely for a better Nigeria",
   description:
-    "Where your runbooks, logs, and robot knowledge live. Built for engineers, readable by fleets.",
+    "Where candidate records, manifestos, and PVC guides live. Built for Nigerians, clear on facts.",
 };
 
 export default function RootLayout({
@@ -52,7 +52,7 @@ export default function RootLayout({
       lang="en"
       className={`${palatino.variable} ${verdana.variable} antialiased`}
     >
-      <body className="bg-[#f0f0eb] text-[#111110] font-sans selection:bg-[#b60ae3]/20 selection:text-[#111110]">
+      <body className="bg-[#f0f0eb] text-[#111110] font-sans selection:bg-[#008751]/20 selection:text-[#111110]">
         {children}
       </body>
     </html>

@@ -1,0 +1,5 @@
+<svg width="120" height="28" viewBox="0 0 120 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="11" cy="14" r="8" stroke="#F0F0EB" stroke-width="2.4" />
+  <path d="M8 14L10.5 16.5L15 11.5" stroke="#F0F0EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="27" y="21" fill="#F0F0EB" font-family="Georgia, serif" font-size="20" font-weight="400" letter-spacing="2">NDC</text>
+</svg>

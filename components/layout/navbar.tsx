@@ -15,67 +15,67 @@ const MENU_ORDER: MenuKey[] = [
 
 const PLATFORM_LINKS = [
   {
-    title: "Fleet Asset Management",
-    desc: "Find, manage, and share sensor logs",
+    title: "Candidate Profiles",
+    desc: "Compare 2027 presidential tickets",
   },
   {
-    title: "AI",
-    desc: "Built-in intelligence for your fleet",
+    title: "Voter Assistant",
+    desc: "Verified answers on rules and records",
   },
   {
-    title: "Runbooks",
-    desc: "One home for your safety runbooks",
+    title: "Civic Charter",
+    desc: "One home for Electoral Act rules",
   },
   {
-    title: "Profiles",
-    desc: "Build and scale tested configs",
+    title: "Civic Cards",
+    desc: "Create and share ward election briefs",
   },
   {
-    title: "Analytics",
-    desc: "See what's working across your fleet.",
+    title: "Polling Map",
+    desc: "Coverage across 774 LGAs and FCT",
   },
   {
-    title: "Integrations",
-    desc: "Connect to the tools you already use.",
+    title: "INEC Portals",
+    desc: "Connect to PVC, BVAS, and IReV tools",
   },
 ];
 
 const PARTNERSHIP_LINKS = [
   {
-    title: "Strata for Integrators",
-    desc: "Build, tune, and deploy client fleets.",
+    title: "NaijaVote for Observers",
+    desc: "Track polling units and log ward results.",
   },
   {
-    title: "Become a partner",
-    desc: "Get qualified to deliver Strata to fleets",
+    title: "Join as a monitor",
+    desc: "Get accredited for peaceful poll tracking",
   },
   {
-    title: "Partner directory",
-    desc: "Browse system integrators and field experts",
+    title: "Civic directory",
+    desc: "Browse Nigerian media and observer groups",
   },
 ];
 
 const RESOURCE_LINKS_LEFT = [
-  { title: "Blog", desc: "Read the latest from Strata" },
+  { title: "Briefings", desc: "Read the latest 2027 election updates" },
   {
-    title: "Webinars and events",
-    desc: "Attend webinars and meet us at events",
+    title: "Town halls & debates",
+    desc: "Follow candidate forums across Nigeria",
   },
-  { title: "Guides", desc: "Insights and best practices for ops teams" },
+  { title: "PVC Guides", desc: "Step-by-step registration and pickup" },
   {
-    title: "Strata Futures",
-    desc: "Explore what is next in field robotics",
+    title: "2027 Timeline",
+    desc: "Key INEC dates toward January 16, 2027",
   },
   {
-    title: "Lab",
+    title: "Ward Check",
     badge: "New",
-    desc: "Discover new tools and test harnesses",
+    desc: "Verify your polling unit before election day",
   },
 ];
 
 const RESOURCE_LINKS_RIGHT = [
-  { title: "Help center", desc: "Find answers and how-to guides" },
-  { title: "Customer support", desc: "Get help from our support team" },
+  { title: "Voter FAQ", desc: "Clear answers on accreditation and voting" },
+  { title: "Civic helpline", desc: "Report issues or reach verified desks" },
 ];
 
 export function Navbar() {
@@ -208,11 +208,11 @@ export function Navbar() {
                 setActiveMenu(null);
               }}
               className="flex shrink-0 items-center justify-center p-1 mr-1 lg:mr-3 rounded-lg hover:opacity-80 transition-opacity"
-              aria-label="Strata Home"
+              aria-label="NaijaVote Home"
             >
               <img
                 src="/assets/logos/strata-mark.svg"
-                alt="Strata"
+                alt="NaijaVote"
                 className="h-6 w-6 shrink-0"
               />
             </a>
@@ -220,10 +220,10 @@ export function Navbar() {
             <div className="hidden lg:flex items-center gap-1 xl:gap-2">
               {(
                 [
-                  { key: "platform", label: "Platform" },
-                  { key: "customers", label: "Customers" },
-                  { key: "partnerships", label: "Partnerships" },
-                  { key: "resources", label: "Resources" },
+                  { key: "platform", label: "Candidates" },
+                  { key: "customers", label: "Ballot 2027" },
+                  { key: "partnerships", label: "Observers" },
+                  { key: "resources", label: "Voter Guide" },
                 ] as const
               ).map((item) => {
                 const isOpen = activeMenu === item.key;
@@ -269,7 +269,7 @@ export function Navbar() {
               href="#uploadSection"
               className="text-[13px] text-[#111110] hover:opacity-70 transition-opacity px-2 py-1"
             >
-              Pricing
+              2027 Polls
             </a>
 
             <div
@@ -304,8 +304,10 @@ export function Navbar() {
                 <div className="absolute right-0 mt-2.5 w-36 rounded-xl bg-[#f4f4ef] border border-black/10 p-1.5 shadow-xl">
                   {[
                     { code: "EN", name: "English" },
-                    { code: "DE", name: "Deutsch" },
-                    { code: "FR", name: "Français" },
+                    { code: "PCM", name: "Pidgin" },
+                    { code: "HA", name: "Hausa" },
+                    { code: "YO", name: "Yorùbá" },
+                    { code: "IG", name: "Igbo" },
                   ].map((lang) => (
                     <button
                       key={lang.code}
@@ -327,13 +329,13 @@ export function Navbar() {
               href="#footer"
               className="inline-flex items-center justify-center rounded-full border border-[#111110]/70 px-4 py-1.5 text-[13px] text-[#111110] hover:bg-black/5 transition-colors"
             >
-              Login
+              Check PVC
             </a>
             <a
               href="#footer"
-              className="inline-flex items-center justify-center rounded-full bg-[#111110] px-4.5 py-1.5 text-[13px] text-[#f0f0eb] hover:bg-[#2a2a28] transition-colors"
+              className="inline-flex items-center justify-center rounded-full bg-[#008751] px-4.5 py-1.5 text-[13px] text-[#f0f0eb] hover:bg-[#006b3f] transition-colors"
             >
-              Demo
+              Get Alerts
             </a>
           </div>
 
@@ -368,23 +370,23 @@ export function Navbar() {
                     <div className="flex flex-col justify-between border-r border-black/10 pr-6">
                       <div>
                         <p className="text-[12px] text-[#777772] mb-4">
-                          Platform
+                          2027 Election Hub
                         </p>
                         <h3 className="font-serif text-[32px] leading-[1.1] text-[#111110] mb-3">
-                          Explore Strata
+                          Explore NaijaVote
                         </h3>
                         <p className="text-[13px] leading-[1.55] text-[#464643]">
-                          Everything you need to run compliant fleets — in one
-                          central robotics platform.
+                          Everything voters need to compare candidates and
+                          verify facts — in one civic platform.
                         </p>
                       </div>
                       <div className="pt-6">
                         <a
                           href="#uploadSection"
                           onClick={() => setActiveMenu(null)}
-                          className="inline-flex items-center justify-center rounded-full bg-[#111110] px-5 py-2.5 text-[13px] text-[#f0f0eb] hover:bg-[#2a2a28] transition-colors"
+                          className="inline-flex items-center justify-center rounded-full bg-[#008751] px-5 py-2.5 text-[13px] text-[#f0f0eb] hover:bg-[#006b3f] transition-colors"
                         >
-                          Platform overview
+                          Election overview
                         </a>
                       </div>
                     </div>
@@ -424,16 +426,16 @@ export function Navbar() {
                         <div className="overflow-hidden rounded-lg aspect-[16/10] bg-[#1c1c1a]">
                           <img
                             src="/assets/nav/platform-featured.jpg"
-                            alt="Strata MCP"
+                            alt="2027 Presidential Ballot Guide"
                             className="h-full w-full object-cover"
                           />
                         </div>
                         <div className="mt-3 text-[14px] font-medium">
-                          Strata MCP
+                          Jan 16, 2027 Polls
                         </div>
                         <p className="mt-1 text-[12px] text-[#a4a49e] line-clamp-2">
-                          Strata is your fleet intelligence layer: structured
-                          runbooks and logs that keep robot actions safe.
+                          Compare verified manifestos, constitutional rules, and
+                          polling requirements across all 36 states and the FCT.
                         </p>
                       </a>
                     </div>
@@ -444,7 +446,7 @@ export function Navbar() {
                   <div className="grid grid-cols-[1fr_1.15fr] gap-8 min-h-[340px]">
                     <div className="pr-6">
                       <p className="text-[12px] text-[#777772] mb-5">
-                        Customers
+                        Presidential Field
                       </p>
                       <div className="space-y-6">
                         <a
@@ -453,10 +455,10 @@ export function Navbar() {
                           className="block group"
                         >
                           <h3 className="font-serif text-[32px] leading-[1.1] text-[#111110] group-hover:opacity-75 transition-opacity">
-                            Success stories
+                            2027 Candidates
                           </h3>
                           <p className="text-[13px] text-[#464643] mt-1">
-                            Dive into real deployment results.
+                            Explore verified tickets and party platforms.
                           </p>
                         </a>
                         <a
@@ -465,10 +467,10 @@ export function Navbar() {
                           className="block group"
                         >
                           <h3 className="font-serif text-[32px] leading-[1.1] text-[#777772] group-hover:text-[#111110] transition-colors">
-                            Built with Strata
+                            18 Registered Parties
                           </h3>
                           <p className="text-[13px] text-[#676763] mt-1">
-                            Explore how leading fleets use Strata.
+                            Read INEC-cleared candidate profiles side by side.
                           </p>
                         </a>
                       </div>
@@ -477,7 +479,7 @@ export function Navbar() {
                     <div className="overflow-hidden rounded-xl bg-[#111110] max-h-[340px]">
                       <img
                         src="/assets/nav/customers-featured.jpg"
-                        alt="Strata customer showcase"
+                        alt="Nigeria 2027 Presidential Election Showcase"
                         className="h-full w-full object-cover"
                       />
                     </div>
@@ -489,30 +491,30 @@ export function Navbar() {
                     <div className="flex flex-col justify-between border-r border-black/10 pr-6">
                       <div>
                         <p className="text-[12px] text-[#777772] mb-4">
-                          Partnerships
+                          Observers
                         </p>
                         <h3 className="font-serif text-[32px] leading-[1.1] text-[#111110] mb-3">
-                          Grow your practice
+                          Protect every ballot
                         </h3>
                         <p className="text-[13px] leading-[1.55] text-[#464643]">
-                          Our partnership program includes sales commissions,
-                          field support, and everything you need to scale.
+                          Accredited citizen observers, civil society desks, and
+                          newsrooms share verified polling updates nationwide.
                         </p>
                       </div>
                       <div className="flex items-center gap-2.5 pt-6">
                         <a
                           href="#footer"
                           onClick={() => setActiveMenu(null)}
-                          className="inline-flex items-center justify-center rounded-full bg-[#111110] px-4.5 py-2 text-[13px] text-[#f0f0eb] hover:bg-[#2a2a28] transition-colors"
+                          className="inline-flex items-center justify-center rounded-full bg-[#008751] px-4.5 py-2 text-[13px] text-[#f0f0eb] hover:bg-[#006b3f] transition-colors"
                         >
-                          Become a partner
+                          Join as observer
                         </a>
                         <a
                           href="#footer"
                           onClick={() => setActiveMenu(null)}
                           className="inline-flex items-center justify-center rounded-full border border-[#111110]/70 px-4.5 py-2 text-[13px] text-[#111110] hover:bg-black/5 transition-colors"
                         >
-                          Get matched
+                          Find polling unit
                         </a>
                       </div>
                     </div>
@@ -550,17 +552,17 @@ export function Navbar() {
                         <div className="overflow-hidden rounded-lg aspect-[16/10] bg-[#1c1c1a]">
                           <img
                             src="/assets/nav/partnerships-featured.jpg"
-                            alt="Global robotics integrator partnership"
+                            alt="National Assembly Abuja civic monitoring"
                             className="h-full w-full object-cover"
                           />
                         </div>
                         <div className="mt-3 text-[13px] font-medium truncate">
-                          How to coordinate global fleet rollouts...
+                          How citizens verify EC8A results in 2027...
                         </div>
                         <p className="mt-1 text-[12px] text-[#a4a49e] line-clamp-3 leading-[1.45]">
-                          Teams must deploy faster, across more sites, and
-                          coordinate more hardware than ever before—and the
-                          right infrastructure is your...
+                          Across 774 local government areas, transparent BVAS
+                          accreditation and public result sheets keep every
+                          community informed and...
                         </p>
                       </a>
                     </div>
@@ -571,20 +573,20 @@ export function Navbar() {
                   <div className="grid grid-cols-[1fr_1.6fr_0.95fr] gap-8 min-h-[340px]">
                     <div className="border-r border-black/10 pr-6">
                       <p className="text-[12px] text-[#777772] mb-4">
-                        Resources
+                        Voter Guide
                       </p>
                       <h3 className="font-serif text-[32px] leading-[1.1] text-[#111110] mb-3">
-                        Knowledge center
+                        Civic desk
                       </h3>
                       <p className="text-[13px] leading-[1.55] text-[#464643]">
-                        Tips, guides, and field notes to help you get more from
-                        Strata and your fleet.
+                        Practical checklists, timelines, and Electoral Act
+                        explainers for every first-time and returning voter.
                       </p>
                     </div>
 
                     <div className="px-2">
                       <p className="text-[12px] text-[#777772] mb-4">
-                        Knowledge center
+                        Voter resources
                       </p>
                       <div className="grid grid-cols-2 gap-x-6">
                         <div className="space-y-4">
@@ -641,17 +643,17 @@ export function Navbar() {
                         <div className="overflow-hidden rounded-lg aspect-[16/10] bg-[#e6e6e0]">
                           <img
                             src="/assets/nav/resources-featured.jpg"
-                            alt="Looking back at 2026"
+                            alt="Road to January 16, 2027"
                             className="h-full w-full object-cover"
                           />
                         </div>
                         <div className="mt-3 text-[13px] font-medium">
-                          Looking back at 2026
+                          Road to Jan 16, 2027
                         </div>
                         <p className="mt-1 text-[12px] text-[#a4a49e] line-clamp-3 leading-[1.45]">
-                          Sofia Ryan, Strata&apos;s chief product officer,
-                          shares the thinking behind our product work and why we
-                          make fleet guidance part of everyday work for...
+                          Everything to know ahead of Nigeria&apos;s
+                          presidential polls: PVC collection, BVAS checks, and
+                          the 25% spread rule across...
                         </p>
                       </a>
                     </div>
@@ -666,11 +668,11 @@ export function Navbar() {
         {mobileOpen && (
           <div className="lg:hidden mt-2 rounded-2xl bg-[#f4f4ef] border border-black/10 p-5 shadow-2xl space-y-3">
             {[
-              "Platform",
-              "Customers",
-              "Partnerships",
-              "Resources",
-              "Pricing",
+              "Candidates",
+              "Ballot 2027",
+              "Observers",
+              "Voter Guide",
+              "2027 Polls",
             ].map((item) => (
               <a
                 key={item}
@@ -687,14 +689,14 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="flex-1 text-center rounded-full border border-[#111110]/70 py-2 text-[13px]"
               >
-                Login
+                Check PVC
               </a>
               <a
                 href="#footer"
                 onClick={() => setMobileOpen(false)}
-                className="flex-1 text-center rounded-full bg-[#111110] text-[#f0f0eb] py-2 text-[13px]"
+                className="flex-1 text-center rounded-full bg-[#008751] text-[#f0f0eb] py-2 text-[13px]"
               >
-                Demo
+                Get Alerts
               </a>
             </div>
           </div>

@@ -36,8 +36,8 @@ export function TemplatesVariablesSection() {
   const [swappedHeadline, setSwappedHeadline] = useState(false);
   const [swappedPalette, setSwappedPalette] = useState(false);
 
-  const boxBg = swappedPalette ? "#1c2b2c" : "#112a2b";
-  const btnBg = swappedPalette ? "#f97316" : "#eb4d28";
+  const boxBg = swappedPalette ? "#0b4f32" : "#063b24";
+  const btnBg = swappedPalette ? "#15803d" : "#008751";
 
   return (
     <section
@@ -48,48 +48,48 @@ export function TemplatesVariablesSection() {
         {/* Header ABOVE .design-context so it scrolls smoothly UP out of view when .design-context pins */}
         <div className="mx-auto max-w-[880px] text-center">
           <h2 className="font-serif text-[32px] sm:text-[46px] md:text-[56px] lg:text-[62px] font-normal leading-[1.06] tracking-[-0.02em] text-[#111110] md:whitespace-nowrap">
-            Adapt, configure, and deploy
+            Review, compare, and share
           </h2>
           <p className="mt-4 text-[14px] md:text-[16px] leading-[1.55] text-[#242422]">
-            Lock safety rules into profiles so site, global, and automated teams
-            ship setups that hold up cleanly.
+            Turn verified ward, state, and candidate briefs into clean civic
+            cards your community can read and share.
           </p>
           <div className="mt-7">
             <a
               href="#publishSection"
-              className="inline-flex items-center justify-center rounded-full bg-[#111110] px-6 py-3 text-[13px] font-normal text-[#f0f0eb] hover:bg-[#242422] transition-colors"
+              className="inline-flex items-center justify-center rounded-full bg-[#008751] px-6 py-3 text-[13px] font-normal text-[#f0f0eb] hover:bg-[#006b3f] transition-colors"
             >
-              Explore profiles
+              Explore voter cards
             </a>
           </div>
         </div>
 
         {/* Pinned Interactive Drop + Cut-Reveal Stage */}
         <div className="design-context relative mt-14 md:mt-16 min-h-[540px] md:min-h-[600px] flex flex-col items-center justify-end pt-10">
-          {/* Phase 1: Figma File Icon + Dashed Upload Template Box */}
+          {/* Phase 1: Civic Ballot File Icon + Dashed Upload Box */}
           <div className="design-figma-item absolute top-0 left-1/2 -translate-x-1/2 z-20 w-[86px] md:w-[98px] will-change-transform">
             <img
-              src="/assets/templates/figma-file.svg"
-              alt="Figma template file"
+              src="/assets/templates/civic-file.svg"
+              alt="Nigerian civic card file"
               className="w-full h-auto drop-shadow-sm"
             />
           </div>
 
           <div className="design-drop-zone pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 w-[88%] max-w-[680px] h-[340px] md:h-[385px] rounded-xl border border-dashed border-[#a4a49e] bg-[#e1e1db] flex items-center justify-center">
             <span className="design-drop-label font-serif text-[26px] md:text-[32px] font-light text-[#111110]">
-              Upload profile
+              Load ward card
             </span>
           </div>
 
-          {/* Phase 2 & 3: Cut-Wipe Revealed Templates + Floating Variables Inspector */}
+          {/* Phase 2 & 3: Cut-Wipe Revealed Cards + Floating Civic Inspector */}
           <div className="design-area relative z-10 w-full max-w-[1140px] grid grid-cols-1 lg:grid-cols-[1fr_255px] gap-6 items-center will-change-[clip-path,transform]">
-            {/* 4 Responsive Template Cards */}
+            {/* 4 Responsive Civic Cards */}
             <div className="grid grid-cols-1 md:grid-cols-[215px_325px] xl:grid-cols-[225px_345px_195px] gap-5 xl:gap-6 items-start justify-center">
               {/* Card 1: Tall Vertical Poster */}
               <div className="design-area-card rounded-md border border-[#deded7] bg-[#f4f4ef] p-3.5 shadow-[0_6px_22px_rgba(0,0,0,0.03)] will-change-transform">
                 <div className="overflow-hidden rounded-xl aspect-[1.15/1]">
                   <TemplateMediaLayers
-                    alt="Poster template visual"
+                    alt="Nigerian civic landmark visual"
                     swapped={swappedImg}
                   />
                 </div>
@@ -101,22 +101,22 @@ export function TemplatesVariablesSection() {
                   <div className="font-serif text-[26px] leading-[1.08] tracking-[-0.015em]">
                     {swappedHeadline ? (
                       <>
-                        Built for
+                        Better
                         <br />
-                        autonomy
+                        Nigeria
                       </>
                     ) : (
                       <>
-                        Hold
+                        One
                         <br />
-                        Steady
+                        Nigeria
                       </>
                     )}
                   </div>
 
                   <div className="flex items-end justify-between pt-8">
                     <span className="font-serif text-[16px] tracking-[-0.02em] text-[#f0f0eb]">
-                      nobrand<sup className="text-[9px]">®</sup>
+                      civicng<sup className="text-[9px]">27</sup>
                     </span>
                   </div>
 
@@ -141,29 +141,29 @@ export function TemplatesVariablesSection() {
                     <div className="font-serif text-[24px] leading-[1.08] tracking-[-0.015em] pr-24">
                       {swappedHeadline ? (
                         <>
-                          Built for
+                          Better
                           <br />
-                          autonomy
+                          Nigeria
                         </>
                       ) : (
                         <>
-                          Hold
+                          One
                           <br />
-                          Steady
+                          Nigeria
                         </>
                       )}
                     </div>
 
                     <div className="pt-6">
                       <span className="font-serif text-[15px] tracking-[-0.02em] text-[#f0f0eb]">
-                        nobrand<sup className="text-[9px]">®</sup>
+                        civicng<sup className="text-[9px]">27</sup>
                       </span>
                     </div>
 
                     <div className="absolute top-0 right-0 w-[108px] h-[108px] rounded-bl-xl bg-[#f4f4ef] pl-2.5 pb-2.5">
                       <div className="h-full w-full overflow-hidden rounded-lg">
                         <TemplateMediaLayers
-                          alt="Horizontal template visual"
+                          alt="Abuja civic visual"
                           swapped={swappedImg}
                         />
                       </div>
@@ -184,7 +184,7 @@ export function TemplatesVariablesSection() {
                   <div className="flex items-stretch gap-2.5">
                     <div className="w-[74px] shrink-0 overflow-hidden rounded-lg">
                       <TemplateMediaLayers
-                        alt="Banner template visual"
+                        alt="Civic banner visual"
                         swapped={swappedImg}
                       />
                     </div>
@@ -195,20 +195,20 @@ export function TemplatesVariablesSection() {
                       <div className="font-serif text-[21px] leading-[1.08] tracking-[-0.015em]">
                         {swappedHeadline ? (
                           <>
-                            Built for
+                            Better
                             <br />
-                            autonomy
+                            Nigeria
                           </>
                         ) : (
                           <>
-                            Hold
+                            One
                             <br />
-                            Steady
+                            Nigeria
                           </>
                         )}
                       </div>
                       <span className="self-start font-serif text-[13px] text-[#f0f0eb]">
-                        nobrand<sup className="text-[8px]">®</sup>
+                        civicng<sup className="text-[8px]">27</sup>
                       </span>
 
                       <div className="absolute -bottom-1 -right-1 rounded-tl-xl bg-[#f4f4ef] pl-2 pt-2">
@@ -233,25 +233,25 @@ export function TemplatesVariablesSection() {
                   <div className="mt-24 font-serif text-[23px] leading-[1.08]">
                     {swappedHeadline ? (
                       <>
-                        Built for
+                        Better
                         <br />
-                        autonomy
+                        Nigeria
                       </>
                     ) : (
                       <>
-                        Hold
+                        One
                         <br />
-                        Steady
+                        Nigeria
                       </>
                     )}
                   </div>
                   <span className="font-serif text-[14px]">
-                    nobrand<sup className="text-[8px]">®</sup>
+                    civicng<sup className="text-[8px]">27</sup>
                   </span>
                   <div className="absolute top-0 right-0 w-[96px] h-[96px] rounded-bl-xl bg-[#f4f4ef] pl-2.5 pb-2.5">
                     <div className="h-full w-full overflow-hidden rounded-lg">
                       <TemplateMediaLayers
-                        alt="Peek template visual"
+                        alt="Peek civic visual"
                         swapped={swappedImg}
                       />
                     </div>
@@ -260,39 +260,43 @@ export function TemplatesVariablesSection() {
               </div>
             </div>
 
-            {/* Right Variables Inspector Panel (enters AFTER the cut reveal) */}
+            {/* Right Civic Options Panel (enters AFTER the cut reveal) */}
             <aside className="design-area-sidebar hidden lg:block w-[255px] rounded-2xl bg-white p-4 shadow-[0_18px_50px_rgba(0,0,0,0.1)] border border-black/5 will-change-[transform,opacity,filter]">
               <div className="text-[12.5px] font-medium text-[#111110] mb-3.5">
-                Parameters
+                Civic Options
               </div>
 
               <div className="space-y-2.5">
                 <button
                   type="button"
                   onClick={() => setSwappedPalette((v) => !v)}
-                  className="design-config w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
+                  className="design-config w-full text-left rounded-lg border border-black/10 hover:border-[#008751] p-2.5 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center justify-between text-[11px] text-[#242422] mb-2">
-                    <span>Zone, Label, Enclosure</span>
+                    <span>Party, State, Ward</span>
                     <span className="flex items-center gap-1.5 text-[#5c5c58]">
-                      <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
-                      <span className="text-[#4f46e5]">12</span>
+                      <LuLink2 className="h-3 w-3 text-[#008751]" />
+                      <span className="text-[#008751]">37</span>
                       <LuTrash2 className="h-3 w-3" />
                     </span>
                   </div>
-                  <div className="h-6 w-full rounded bg-[#f0f0eb] border border-black/10" />
+                  <div className="h-6 w-full rounded bg-[#f0f0eb] border border-black/10 flex overflow-hidden">
+                    <span className="w-1/3 bg-[#008751]" />
+                    <span className="w-1/3 bg-white" />
+                    <span className="w-1/3 bg-[#008751]" />
+                  </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setSwappedPalette((v) => !v)}
-                  className="design-config w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
+                  className="design-config w-full text-left rounded-lg border border-black/10 hover:border-[#008751] p-2.5 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center justify-between text-[11px] text-[#242422] mb-2">
-                    <span>Beacon</span>
+                    <span>Action</span>
                     <span className="flex items-center gap-1.5 text-[#5c5c58]">
-                      <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
-                      <span className="text-[#4f46e5]">4</span>
+                      <LuLink2 className="h-3 w-3 text-[#008751]" />
+                      <span className="text-[#008751]">4</span>
                       <LuTrash2 className="h-3 w-3" />
                     </span>
                   </div>
@@ -305,13 +309,13 @@ export function TemplatesVariablesSection() {
                 <button
                   type="button"
                   onClick={() => setSwappedPalette((v) => !v)}
-                  className="design-config w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
+                  className="design-config w-full text-left rounded-lg border border-black/10 hover:border-[#008751] p-2.5 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center justify-between text-[11px] text-[#111110] mb-2">
-                    <span>Bay</span>
+                    <span>Card</span>
                     <span className="flex items-center gap-1.5 text-[#5c5c58]">
-                      <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
-                      <span className="text-[#4f46e5]">4</span>
+                      <LuLink2 className="h-3 w-3 text-[#008751]" />
+                      <span className="text-[#008751]">4</span>
                       <LuTrash2 className="h-3 w-3" />
                     </span>
                   </div>
@@ -324,37 +328,37 @@ export function TemplatesVariablesSection() {
                 <button
                   type="button"
                   onClick={() => setSwappedHeadline((v) => !v)}
-                  className="design-config w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
+                  className="design-config w-full text-left rounded-lg border border-black/10 hover:border-[#008751] p-2.5 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center justify-between text-[11px] text-[#242422] mb-2">
-                    <span>Mode Tag</span>
+                    <span>Pledge</span>
                     <span className="flex items-center gap-1.5 text-[#5c5c58]">
-                      <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
-                      <span className="text-[#4f46e5]">4</span>
+                      <LuLink2 className="h-3 w-3 text-[#008751]" />
+                      <span className="text-[#008751]">4</span>
                       <LuTrash2 className="h-3 w-3" />
                     </span>
                   </div>
                   <div className="rounded bg-[#f8f8f5] py-1.5 text-center text-[11px] text-[#111110] border border-black/5">
-                    {swappedHeadline ? "Built for autonomy" : "Hold Steady"}
+                    {swappedHeadline ? "Better Nigeria" : "One Nigeria"}
                   </div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setSwappedImg((v) => !v)}
-                  className="design-config design-config-img-btn w-full text-left rounded-lg border border-black/10 hover:border-black p-2.5 transition-colors cursor-pointer"
+                  className="design-config design-config-img-btn w-full text-left rounded-lg border border-black/10 hover:border-[#008751] p-2.5 transition-colors cursor-pointer"
                 >
                   <div className="flex items-center justify-between text-[11px] text-[#242422] mb-2">
-                    <span>Sensor</span>
+                    <span>Landmark</span>
                     <span className="flex items-center gap-1.5 text-[#5c5c58]">
-                      <LuLink2 className="h-3 w-3 text-[#4f46e5]" />
-                      <span className="text-[#4f46e5]">4</span>
+                      <LuLink2 className="h-3 w-3 text-[#008751]" />
+                      <span className="text-[#008751]">4</span>
                       <LuTrash2 className="h-3 w-3" />
                     </span>
                   </div>
                   <div className="mx-auto h-16 w-16 overflow-hidden rounded bg-[#d7d7d0]">
                     <TemplateMediaLayers
-                      alt="Variable image preview"
+                      alt="Variable landmark preview"
                       swapped={swappedImg}
                     />
                   </div>

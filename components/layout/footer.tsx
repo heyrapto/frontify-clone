@@ -4,51 +4,51 @@ import React, { useState } from "react";
 import { HiArrowRight } from "react-icons/hi2";
 
 const PLATFORM_COL = [
-  "Overview",
-  "Built with Strata",
-  "AI at Strata",
-  "Strata MCP",
-  "Runbooks",
-  "Fleet asset management",
-  "Profiles",
-  "Integrations",
-  "Analytics",
-  "Edge and cloud",
-  "Security",
-  "Pricing",
+  "2027 Overview",
+  "Presidential field",
+  "Civic assistant",
+  "BVAS & IReV",
+  "Voter guide",
+  "Manifesto archive",
+  "Civic cards",
+  "INEC portals",
+  "LGA coverage",
+  "USSD & offline",
+  "Verification",
+  "Timeline",
 ];
 
 const RESOURCES_COL = [
-  "Blog",
-  "Guides",
-  "Webinars and events",
-  "Lab",
-  "Success stories",
-  "Paradigms",
-  "Product news",
-  "Developer hub",
-  "Support",
+  "Briefings",
+  "PVC guides",
+  "Town halls",
+  "Ward Check",
+  "Candidate records",
+  "Electoral Act",
+  "INEC notices",
+  "Open data",
+  "Voter FAQ",
 ];
 
 const PARTNERSHIPS_COL = [
-  "Strata for integrators",
-  "Become a partner",
-  "Partner directory",
+  "NaijaVote for observers",
+  "Join as a monitor",
+  "Civic directory",
 ];
 
 const STRATA_COL = [
-  "About us",
-  "Careers",
+  "About NaijaVote",
+  "Non-partisan pledge",
   "Legal & Privacy",
-  "ESG/CSR",
-  "Report a concern",
+  "Fact-check policy",
+  "Report an issue",
 ];
 
 const CERTIFICATES = [
-  { src: "/assets/certificates/b-corp.svg", alt: "Certified B Corporation" },
-  { src: "/assets/certificates/iso.svg", alt: "ISO 27001: 2022" },
-  { src: "/assets/certificates/soc2.svg", alt: "SOC 2 TYPE II" },
-  { src: "/assets/certificates/hipaa.svg", alt: "HIPAA Compliant" },
+  { src: "/assets/certificates/ng-inec-ready.svg", alt: "INEC 2027 Polls Ready" },
+  { src: "/assets/certificates/ng-non-partisan.svg", alt: "Non-Partisan Civic Pledge" },
+  { src: "/assets/certificates/ng-open-data.svg", alt: "Open Civic Data" },
+  { src: "/assets/certificates/ng-774-lgas.svg", alt: "774 LGAs and FCT" },
 ];
 
 export function Footer() {
@@ -74,7 +74,7 @@ export function Footer() {
           <div className="flex flex-col justify-between gap-14">
             <div>
               <h2 className="font-sans text-[28px] sm:text-[36px] md:text-[40px] font-normal leading-[1.1] tracking-[-0.025em] text-[#f0f0eb]">
-                <span className="block">Field notes,</span>
+                <span className="block">Election alerts,</span>
                 <span className="block sm:whitespace-nowrap">
                   straight to your inbox
                 </span>
@@ -133,7 +133,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-10 gap-y-12 text-[14px]">
             <div>
               <h3 className="text-[12px] text-[#777772] mb-3.5 font-normal">
-                Platform
+                2027 Ballot
               </h3>
               <ul className="space-y-2.5">
                 {PLATFORM_COL.map((item) => (
@@ -169,7 +169,7 @@ export function Footer() {
 
             <div>
               <h3 className="text-[12px] text-[#777772] mb-3.5 font-normal">
-                Partnerships
+                Observers
               </h3>
               <ul className="space-y-2.5">
                 {PARTNERSHIPS_COL.map((item) => (
@@ -187,7 +187,7 @@ export function Footer() {
 
             <div>
               <h3 className="text-[12px] text-[#777772] mb-3.5 font-normal">
-                Strata
+                NaijaVote
               </h3>
               <ul className="space-y-2.5">
                 {STRATA_COL.map((item) => (
@@ -213,16 +213,19 @@ export function Footer() {
             aria-hidden="true"
             className="h-[clamp(3.25rem,11.5vw,9.5rem)] w-auto shrink-0"
           >
-            <path d="M5 6.5L19.5 3.5L23 7.5L8.5 10.5L5 6.5Z" fill="currentColor" />
-            <path
-              d="M5 14L19.5 11L23 15L8.5 18L5 14Z"
-              fill="currentColor"
-              fillOpacity="0.72"
+            <rect x="3" y="4" width="6.5" height="20" rx="1.5" fill="#008751" />
+            <rect
+              x="10.75"
+              y="4"
+              width="6.5"
+              height="20"
+              rx="1.5"
+              fill="#F0F0EB"
             />
-            <path d="M5 21.5L19.5 18.5L23 22.5L8.5 25.5L5 21.5Z" fill="currentColor" />
+            <rect x="18.5" y="4" width="6.5" height="20" rx="1.5" fill="#008751" />
           </svg>
-          <span className="font-serif text-[clamp(4.5rem,15.5vw,13rem)] font-normal leading-[0.88] tracking-[-0.03em] text-[#f0f0eb]">
-            Strata
+          <span className="font-serif text-[clamp(4rem,13.5vw,11.5rem)] font-normal leading-[0.88] tracking-[-0.03em] text-[#f0f0eb]">
+            NaijaVote
           </span>
         </div>
 
@@ -267,7 +270,7 @@ export function Footer() {
             ))}
           </div>
 
-          <div className="text-[#777772]">© 2027 Strata AG</div>
+          <div className="text-[#777772]">© 2027 NaijaVote NG</div>
         </div>
       </div>
     </footer>

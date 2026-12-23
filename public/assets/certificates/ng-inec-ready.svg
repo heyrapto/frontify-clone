@@ -1,0 +1,6 @@
+<svg width="72" height="56" viewBox="0 0 72 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="36" cy="28" r="24" stroke="#F0F0EB" stroke-width="1.5" stroke-opacity="0.7" />
+  <circle cx="36" cy="28" r="19" stroke="#008751" stroke-width="1.4" />
+  <text x="36" y="25" text-anchor="middle" fill="#F0F0EB" font-family="Verdana, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.8">INEC</text>
+  <text x="36" y="36" text-anchor="middle" fill="#F0F0EB" font-family="Verdana, sans-serif" font-size="6.5" fill-opacity="0.8">2027 POLLS</text>
+</svg>
