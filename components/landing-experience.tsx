@@ -97,10 +97,10 @@ export function LandingExperience() {
           const sRect = heroStage.getBoundingClientRect();
           if (!sRect.width || !sRect.height) return;
 
-          const w = Math.min(390, Math.max(290, sRect.width * 0.28));
-          const h = Math.round(w * 0.68);
+          const w = Math.min(540, Math.max(300, sRect.width * 0.302));
+          const h = Math.round(sRect.height * 0.352);
           const leftPx = (sRect.width - w) / 2;
-          const topPx = Math.max(sRect.height * 0.54, sRect.height - h - 52);
+          const topPx = Math.round(sRect.height * 0.544);
 
           gsap.set(clipHandle, {
             left: leftPx,

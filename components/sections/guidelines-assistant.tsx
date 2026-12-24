@@ -135,7 +135,7 @@ export function GuidelinesAssistantSection() {
                 >
                   <img
                     src="/assets/media/drop.jpg"
-                    alt="Abuja City Gate and Nigerian Flag"
+                    alt="Peter Obi — Presidential Record"
                     className="guidelines-drop-img h-full w-full object-cover opacity-0"
                   />
                 </div>

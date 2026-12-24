@@ -18,7 +18,7 @@ export interface MediaAssetItem {
 export const UPLOAD_MEDIA_ASSETS: MediaAssetItem[] = [
   {
     id: 1,
-    src: "/assets/hero/hero-peter-obi.jpg",
+    src: "/assets/hero/peter-obi-hero.jpg",
     rawName: "ndc-ticket-01",
     title: "Peter Obi (NDC)",
     ext: "MANIFESTO",
@@ -81,12 +81,12 @@ export const UPLOAD_MEDIA_ASSETS: MediaAssetItem[] = [
   },
   {
     id: 8,
-    src: "/assets/media/media8-abuja.jpg",
+    src: "/assets/hero/hero-abuja-gate.jpg",
     rawName: "fct-abuja-08",
-    title: "Abuja FCT Guide",
+    title: "Abuja City Gate",
     ext: "GUIDE",
     folder: "25% Rule",
-    tags: "fct, turnout, poll ...",
+    tags: "fct, nigeria, flag ...",
   },
 ];
 
@@ -153,7 +153,7 @@ export function UploadIntelligenceSection() {
                       src={item.src}
                       alt={item.title}
                       className={`h-full w-full object-cover ${
-                        idx === 0 ? "object-center" : "object-top"
+                        idx === 0 ? "object-bottom" : "object-top"
                       }`}
                     />
                   </div>

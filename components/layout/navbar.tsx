@@ -193,11 +193,11 @@ export function Navbar() {
         ref={navRef}
         onMouseEnter={handleHeaderEnter}
         onMouseLeave={handleHeaderLeave}
-        className="fixed top-3 left-3 right-3 md:top-3.5 md:left-4 md:right-4 z-50 mx-auto max-w-[1408px]"
+        className="fixed top-3 left-3 right-3 md:top-3.5 md:left-4 md:right-4 z-50"
       >
         <nav
           aria-label="Primary Navigation"
-          className="flex items-center justify-between rounded-2xl bg-[#f0f0eb]/85 backdrop-blur-xl border border-black/10 px-4 py-2.5 shadow-[0_4px_24px_rgba(0,0,0,0.06)]"
+          className="flex items-center justify-between rounded-[11px] bg-[#f0f0eb]/76 backdrop-blur-xl border border-black/10 px-3.5 md:px-4.5 py-2 shadow-[0_4px_20px_rgba(0,0,0,0.06)]"
         >
           {/* Left brand & hoverable nav triggers */}
           <div className="flex items-center gap-2 lg:gap-4 shrink-0">
@@ -207,17 +207,17 @@ export function Navbar() {
                 clearTimers();
                 setActiveMenu(null);
               }}
-              className="flex shrink-0 items-center justify-center p-1 mr-1 lg:mr-3 rounded-lg hover:opacity-80 transition-opacity"
+              className="flex shrink-0 items-center justify-center p-1 mr-1 lg:mr-2 rounded-lg hover:opacity-80 transition-opacity"
               aria-label="NaijaVote Home"
             >
               <img
                 src="/assets/logos/strata-mark.svg"
                 alt="NaijaVote"
-                className="h-6 w-6 shrink-0"
+                className="h-5.5 w-5.5 shrink-0"
               />
             </a>
 
-            <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+            <div className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
               {(
                 [
                   { key: "platform", label: "Candidates" },
@@ -236,7 +236,7 @@ export function Navbar() {
                       isOpen ? setActiveMenu(null) : switchMenu(item.key)
                     }
                     aria-expanded={isOpen}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-normal tracking-[-0.01em] transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-normal tracking-[-0.01em] transition-colors cursor-pointer ${
                       isOpen
                         ? "bg-[#e1e1db] text-[#111110]"
                         : "text-[#111110] hover:bg-black/5"
@@ -256,7 +256,7 @@ export function Navbar() {
 
           {/* Right actions */}
           <div
-            className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0"
+            className="hidden lg:flex items-center gap-2.5 xl:gap-3.5 shrink-0"
             onMouseEnter={() => {
               if (activeMenu) {
                 closeTimerRef.current = window.setTimeout(() => {
@@ -267,7 +267,7 @@ export function Navbar() {
           >
             <a
               href="#uploadSection"
-              className="text-[13px] text-[#111110] hover:opacity-70 transition-opacity px-2 py-1"
+              className="text-[12.5px] text-[#111110] hover:opacity-70 transition-opacity px-2 py-1"
             >
               2027 Polls
             </a>
@@ -290,7 +290,7 @@ export function Navbar() {
               <button
                 type="button"
                 onClick={() => setLangOpen((v) => !v)}
-                className="inline-flex items-center gap-1 text-[13px] text-[#111110] hover:opacity-70 transition-opacity px-2 py-1 cursor-pointer"
+                className="inline-flex items-center gap-1 text-[12.5px] text-[#111110] hover:opacity-70 transition-opacity px-2 py-1 cursor-pointer"
               >
                 <span>{selectedLang}</span>
                 <HiChevronDown
@@ -327,13 +327,13 @@ export function Navbar() {
 
             <a
               href="#footer"
-              className="inline-flex items-center justify-center rounded-full border border-[#111110]/70 px-4 py-1.5 text-[13px] text-[#111110] hover:bg-black/5 transition-colors"
+              className="inline-flex items-center justify-center rounded-full border border-[#111110]/60 px-4 py-1.5 text-[12.5px] text-[#111110] hover:bg-black/5 transition-colors"
             >
               Check PVC
             </a>
             <a
               href="#footer"
-              className="inline-flex items-center justify-center rounded-full bg-[#008751] px-4.5 py-1.5 text-[13px] text-[#f0f0eb] hover:bg-[#006b3f] transition-colors"
+              className="inline-flex items-center justify-center rounded-full bg-[#008751] px-4.5 py-1.5 text-[12.5px] text-[#f0f0eb] hover:bg-[#006b3f] transition-colors"
             >
               Get Alerts
             </a>

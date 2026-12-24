@@ -18,7 +18,7 @@ const ENGINE_CARDS: EngineCard[] = [
     id: 1,
     frontSrc: "/assets/gallery/frame-630-a.jpg",
     backSrc: "/assets/media/drop.jpg",
-    alt: "National Assembly and Abuja City Gate",
+    alt: "Peter Obi — 2027 Presidential Candidate",
     isDropCard: true,
   },
   {
@@ -30,8 +30,8 @@ const ENGINE_CARDS: EngineCard[] = [
   {
     id: 3,
     frontSrc: "/assets/gallery/frame-692-a.jpg",
-    backSrc: "/assets/gallery/hero-b.jpg",
-    alt: "Abuja park and Peter Obi",
+    backSrc: "/assets/hero/hero-abuja-gate.jpg",
+    alt: "Abuja park and Abuja City Gate",
   },
   {
     id: 4,
